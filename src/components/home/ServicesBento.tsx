@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { photo } from "@/lib/images";
+import { getPhotoFn } from "@/lib/images";
 import { isPageEnabled } from "@/lib/launch";
 import { whatsappLink } from "@/lib/site";
 import { serviceGroups, servicesInGroup, type Service, type ServiceGroup } from "@/lib/services";
@@ -29,7 +29,8 @@ function chipsOf(service: Service, locale: Locale) {
   return items.every((i) => i.en.length <= 18) ? items.map((i) => i[locale]) : [];
 }
 
-function BentoCard({ service, code, wide, locale, t, priority }: { service: Service; code: string; wide: boolean; locale: Locale; t: Dictionary; priority: boolean }) {
+async function BentoCard({ service, code, wide, locale, t, priority }: { service: Service; code: string; wide: boolean; locale: Locale; t: Dictionary; priority: boolean }) {
+  const photo = await getPhotoFn();
   const img = photo(service.image, locale);
   const chips = chipsOf(service, locale);
   return (

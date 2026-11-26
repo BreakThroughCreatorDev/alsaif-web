@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { getPhotoFn } from "@/lib/images";
 import { ourServicesIntro, undertakeHeading, undertakeList } from "@/lib/our-services";
 import { Container } from "@/components/ui/Container";
 
@@ -12,7 +13,8 @@ import { Container } from "@/components/ui/Container";
  * on a pale painted-wall background with the brochure's plants along the
  * bottom. Only the page language is shown; on Arabic pages the layout mirrors.
  */
-export function OurServices({ locale, t, as: Tag = "h2" }: { locale: Locale; t: Dictionary; as?: "h1" | "h2" }) {
+export async function OurServices({ locale, t, as: Tag = "h2" }: { locale: Locale; t: Dictionary; as?: "h1" | "h2" }) {
+  const bg = (await getPhotoFn())("servicesBackground", locale).src;
   // Only the page language is shown; the other language is one click away in the header switch.
   const order: Locale[] = [locale];
   const fontOf = (l: Locale) => (l === "ar" ? "font-ar" : "font-en");
@@ -65,7 +67,7 @@ export function OurServices({ locale, t, as: Tag = "h2" }: { locale: Locale; t: 
       {/* Plants along the bottom (from the brochure page), fading into the wall */}
       <div className="pointer-events-none relative mt-4 aspect-[2000/701] max-h-[460px] w-full">
         <Image
-          src="/images/services-plants.webp"
+          src={bg}
           alt=""
           fill
           sizes="100vw"

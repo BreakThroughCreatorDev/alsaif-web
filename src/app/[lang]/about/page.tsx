@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/params";
-import { photo } from "@/lib/images";
+import { getPhotoFn } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 import { capabilities, companyFacts } from "@/lib/site";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">) {
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const locale = await resolveLocale(params);
   const t = getDictionary(locale);
+  const photo = await getPhotoFn();
   const gallery = (["workshopSaw", "woodenDoor", "kitchenIsland"] as const).map((k) => photo(k, locale));
   const main = photo("carpenterBench", locale);
 

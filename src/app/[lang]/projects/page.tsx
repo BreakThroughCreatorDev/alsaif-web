@@ -1,6 +1,6 @@
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/params";
-import { photo } from "@/lib/images";
+import { getPhotoFn } from "@/lib/images";
 import { clientTypes, projects } from "@/lib/projects";
 import { getService } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects">
 export default async function ProjectsPage({ params }: PageProps<"/[lang]/projects">) {
   const locale = await resolveLocale(params);
   const t = getDictionary(locale);
+  const photo = await getPhotoFn();
 
   const items = projects.map((p) => ({
     slug: p.slug,

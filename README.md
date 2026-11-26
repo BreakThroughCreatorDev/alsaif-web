@@ -61,12 +61,24 @@ The company profile PDF is served from `public/brochure/al-saif-company-profile.
 
 Copy `.env.example` to `.env.local` and fill in the values.
 
+## Changing photos
+
+Go to `/admin` on the live site (e.g. `https://www.example.om/admin`) and log in with `ADMIN_PASSWORD`. Every photo on the site is listed with the pages it appears on. **Replace** uploads a new photo (phone photos are resized automatically) and it is live within seconds, with no redeploy. **Reset** brings back the original.
+
+One-time setup in Vercel:
+
+1. Project → Storage → Create → **Blob**, and connect it to this project (this adds `BLOB_READ_WRITE_TOKEN`).
+2. Project → Settings → Environment Variables → add `ADMIN_PASSWORD`.
+3. Redeploy.
+
+Uploaded photos are stored in the Blob store under `site-photos/<photo key>/`. The photo descriptions (alt text, English and Arabic) are still edited in `src/lib/images.ts`.
+
 ## Before launch (placeholders)
 
 - Phone, WhatsApp, email, address, working hours, map: `src/lib/site.ts`, or the `NEXT_PUBLIC_*` variables in `.env.example`.
 - Logo: text placeholder in `src/components/ui/Logo.tsx`.
 - Made in Oman badge: placeholder drawing in `src/components/ui/MadeInOmanBadge.tsx`.
-- Photos: free Unsplash stock images (`src/lib/images.ts`). Replace them with Al Saif's own photos in `/public/images`.
+- Photos: free Unsplash stock images (`src/lib/images.ts`). Replace them with Al Saif's own photos through `/admin` (see "Changing photos").
 - Interior Designs and False Ceiling have no brochure page, so their text is provisional (`contentPending` in `services.ts`).
 - Client and project names (PDO, Oman Air, ROP, MDO, Nesto…) need each client's written permission.
 - Arabic review by a native speaker.

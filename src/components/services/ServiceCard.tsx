@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { photo } from "@/lib/images";
+import { getPhotoFn } from "@/lib/images";
 import type { Service } from "@/lib/services";
 import { Icon } from "@/components/ui/Icon";
 
 /** Image card linking to a service page (rounded card inside a light frame). */
-export function ServiceCard({ service, locale, t, priority = false }: { service: Service; locale: Locale; t: Dictionary; priority?: boolean }) {
+export async function ServiceCard({ service, locale, t, priority = false }: { service: Service; locale: Locale; t: Dictionary; priority?: boolean }) {
+  const photo = await getPhotoFn();
   const img = photo(service.image, locale);
   return (
     <Link
@@ -35,7 +36,8 @@ export function ServiceCard({ service, locale, t, priority = false }: { service:
 }
 
 /** Compact row for the longer service lists. */
-export function ServiceRow({ service, locale }: { service: Service; locale: Locale }) {
+export async function ServiceRow({ service, locale }: { service: Service; locale: Locale }) {
+  const photo = await getPhotoFn();
   const img = photo(service.image, locale);
   return (
     <Link href={href(locale, `/services/${service.slug}`)} className="group flex items-center gap-4 rounded-[20px] border-[1.5px] border-line bg-white p-2.5 transition-colors hover:border-leaf">

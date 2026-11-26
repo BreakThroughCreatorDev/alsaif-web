@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { photo } from "@/lib/images";
+import { getPhotoFn } from "@/lib/images";
 import { getService } from "@/lib/services";
 import { buttonClass } from "@/components/ui/ButtonLink";
 import { PageLink } from "@/components/ui/PageLink";
@@ -12,7 +12,8 @@ import { MadeInOmanBadge } from "@/components/ui/MadeInOmanBadge";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
 /** Dark showcase for the two Made in Oman product lines. */
-export function MadeInOman({ locale, t }: { locale: Locale; t: Dictionary }) {
+export async function MadeInOman({ locale, t }: { locale: Locale; t: Dictionary }) {
+  const photo = await getPhotoFn();
   const items = [getService("wooden-doors")!, getService("glass-partition")!];
   return (
     <section className="relative overflow-hidden bg-brand-deep py-20 text-white md:py-24">

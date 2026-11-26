@@ -2,7 +2,7 @@ import Image from "next/image";
 import { href } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/params";
-import { photo } from "@/lib/images";
+import { getPhotoFn } from "@/lib/images";
 import { projects } from "@/lib/projects";
 import { getService } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">) {
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const locale = await resolveLocale(params);
   const t = getDictionary(locale);
+  const photo = await getPhotoFn();
   const rtl = locale === "ar";
 
   const slideImages = ["livingRoom", "woodenDoor", "glassPartition"] as const;

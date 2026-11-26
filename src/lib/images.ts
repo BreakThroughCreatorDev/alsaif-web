@@ -1,14 +1,18 @@
+import { list } from "@vercel/blob";
+import { cacheLife, cacheTag } from "next/cache";
 import type { L, Locale } from "@/i18n/config";
 
 /**
  * Photo library.
  *
- * These are free-licence Unsplash stock photos used as placeholders until
- * Al Saif supplies original photos of its own projects and factory (see the
- * "Content and media checklist" in the requirements document). To swap one,
- * put the file in /public/images and change `src` below to "/images/<file>".
+ * Every photo on the site has a key below. The defaults are free-licence
+ * Unsplash stock photos (placeholders until Al Saif supplies its own).
+ *
+ * TO CHANGE A PHOTO: open /admin on the live site, log in, and use "Replace".
+ * Uploaded photos are stored in Vercel Blob under site-photos/<key>/ and take
+ * priority over the defaults here; "Reset" deletes the upload. See README.md.
  */
-type Photo = { id: string; alt: L };
+type Photo = { id: string; alt: L } | { src: string; alt: L };
 
 const photos = {
   livingRoom: { id: "1598928506311-c55ded91a20c", alt: { en: "Bright living room interior with built-in shelving", ar: "غرفة معيشة مشرقة مع رفوف مدمجة" } },
@@ -44,11 +48,67 @@ const photos = {
   pergola: { id: "1769503236428-7773271074cf", alt: { en: "Wooden pergola over outdoor seating", ar: "مظلة خشبية فوق جلسة خارجية" } },
   steelFrame: { id: "1508450859948-4e04fabaa4ea", alt: { en: "Building structure under construction", ar: "هيكل مبنى قيد الإنشاء" } },
   siteWorks: { id: "1768677903496-becc4be07258", alt: { en: "Worker inspecting steel reinforcement on site", ar: "عامل يفحص حديد التسليح في الموقع" } },
+  servicesBackground: { src: "/images/services-plants.webp", alt: { en: "", ar: "" } },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
+export type PhotoFn = (key: PhotoKey, locale: Locale) => { src: string; alt: string };
 
-export function photo(key: PhotoKey, locale: Locale) {
-  const p = photos[key];
-  return { src: `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&w=1600&q=75`, alt: p.alt[locale] };
+export const photoKeys = Object.keys(photos) as PhotoKey[];
+export const isPhotoKey = (k: string): k is PhotoKey => Object.hasOwn(photos, k);
+
+/** Cache tag for the uploaded photos; expired by the admin page after every change. */
+export const PHOTOS_TAG = "site-photos";
+/** Folder in the Blob store that holds uploaded photos: site-photos/<key>/<file>. */
+export const BLOB_PREFIX = "site-photos/";
+
+/** The built-in (stock) photo URL for a key. */
+export function defaultPhotoSrc(key: PhotoKey): string {
+  const p: Photo = photos[key];
+  return "src" in p ? p.src : `https://images.unsplash.com/photo-${p.id}?auto=format&fit=crop&w=1600&q=75`;
+}
+
+export function photoAlt(key: PhotoKey, locale: Locale): string {
+  return photos[key].alt[locale];
+}
+
+/** Uploaded photo URL per key (newest upload wins). Cached until the admin page changes something. */
+export async function getUploadedPhotos(): Promise<Partial<Record<PhotoKey, string>>> {
+  "use cache";
+  cacheTag(PHOTOS_TAG);
+  // Without Blob storage configured (e.g. local development) only stock photos are used.
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    cacheLife("max");
+    return {};
+  }
+  try {
+    const newest: Partial<Record<PhotoKey, { url: string; at: number }>> = {};
+    let cursor: string | undefined;
+    do {
+      const page = await list({ prefix: BLOB_PREFIX, cursor, limit: 1000 });
+      for (const b of page.blobs) {
+        const key = b.pathname.slice(BLOB_PREFIX.length).split("/")[0];
+        const at = new Date(b.uploadedAt).getTime();
+        if (isPhotoKey(key) && (!newest[key] || at > newest[key].at)) newest[key] = { url: b.url, at };
+      }
+      cursor = page.hasMore ? page.cursor : undefined;
+    } while (cursor);
+    cacheLife("max");
+    return Object.fromEntries(Object.entries(newest).map(([k, v]) => [k, v.url]));
+  } catch (err) {
+    // Storage unreachable: show stock photos for now and try again in a few minutes.
+    console.error("Could not load uploaded photos", err);
+    cacheLife("minutes");
+    return {};
+  }
+}
+
+/**
+ * Returns the `photo(key, locale)` function for rendering, using uploaded
+ * photos where they exist. Call once per page or component:
+ *   const photo = await getPhotoFn();
+ */
+export async function getPhotoFn(): Promise<PhotoFn> {
+  const uploaded = await getUploadedPhotos();
+  return (key, locale) => ({ src: uploaded[key] ?? defaultPhotoSrc(key), alt: photoAlt(key, locale) });
 }

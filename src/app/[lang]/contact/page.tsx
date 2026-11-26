@@ -1,6 +1,6 @@
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/params";
-import { photo } from "@/lib/images";
+import { getPhotoFn } from "@/lib/images";
 import { serviceGroups, servicesInGroup } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 import { site, whatsappLink, type IconName } from "@/lib/site";
@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
   const locale = await resolveLocale(params);
   const t = getDictionary(locale);
+  const photo = await getPhotoFn();
   const c = t.contactPage;
   const groups = serviceGroups.map((g) => ({
     id: g.id,

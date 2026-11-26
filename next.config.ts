@@ -4,8 +4,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // Placeholder stock photos (Unsplash) until Al Saif supplies its own photos.
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-**" }],
+    // Stock placeholder photos (Unsplash), and photos uploaded through /admin (Vercel Blob).
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-**" },
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com", pathname: "/site-photos/**" },
+    ],
   },
   turbopack: {
     rules: {

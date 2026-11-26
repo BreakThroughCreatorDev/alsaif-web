@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { href, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/params";
-import { photo } from "@/lib/images";
+import { getPhotoFn } from "@/lib/images";
 import { clientTypes, projectsForService } from "@/lib/projects";
 import { getService, serviceGroups, services, servicesInGroup } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
@@ -37,6 +37,7 @@ async function load(params: Props["params"]) {
 export async function generateMetadata({ params }: Props) {
   const { locale, service } = await load(params);
   const t = getDictionary(locale);
+  const photo = await getPhotoFn();
   return pageMetadata(
     locale,
     `/services/${service.slug}`,
@@ -49,6 +50,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function ServicePage({ params }: Props) {
   const { locale, service } = await load(params);
   const t = getDictionary(locale);
+  const photo = await getPhotoFn();
   const rtl = locale === "ar";
   const group = serviceGroups.find((g) => g.id === service.group)!;
   const siblings = servicesInGroup(service.group).filter((s) => s.slug !== service.slug);
