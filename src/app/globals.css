@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Al Saif brand palette, from the company profile and the Design 3 template */
+@theme {
+  --color-leaf: #9ab75a;
+  --color-leaf-dark: #6e8b32;
+  --color-leaf-light: #c9dc9e;
+  --color-brand: #0b5d4b;
+  --color-brand-dark: #08473a;
+  --color-brand-deep: #06382e;
+  --color-frame: #dedadb;
+  --color-ink: #1d2320;
+  --color-muted: #5c635d;
+  --color-pale: #f4f7ec;
+  --color-mist: #f6f7f2;
+  --color-line: #e6e8e0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-tajawal), "Segoe UI", Tahoma, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Arabic pages use the Arabic family throughout */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+/* Secondary-language text (e.g. the Arabic title beside an English one) */
+.font-ar {
+  font-family: var(--font-arabic);
+}
+.font-en {
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-leaf);
+  outline-offset: 2px;
+}
+
+/* Hide scrollbars on horizontal carousels while keeping them scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
