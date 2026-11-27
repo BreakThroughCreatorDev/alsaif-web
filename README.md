@@ -63,6 +63,8 @@ Copy `.env.example` to `.env.local` and fill in the values.
 
 ## Changing photos
 
+> **Currently turned off.** `photoManagerEnabled` in `src/lib/launch.ts` is `false`, so `/admin` returns "not found" and the site shows the built-in photos. Set it to `true` and redeploy to use the steps below.
+
 Go to `/admin` on the live site (e.g. `https://www.example.om/admin`) and log in with `ADMIN_PASSWORD`. Every photo on the site is listed with the pages it appears on. **Replace** uploads a new photo (phone photos are resized automatically) and it is live within seconds, with no redeploy. **Reset** brings back the original.
 
 One-time setup in Vercel:

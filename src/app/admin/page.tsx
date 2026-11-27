@@ -1,6 +1,8 @@
+import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { adminConfigured, isAdmin } from "@/lib/admin-auth";
+import { photoManagerEnabled } from "@/lib/launch";
 import { defaultPhotoSrc, getUploadedPhotos, photoAlt, photoKeys } from "@/lib/images";
 import { LoginForm, PhotoManager, type Slot } from "./PhotoManager";
 
@@ -43,6 +45,7 @@ const usedOn: Record<string, string> = {
 };
 
 export default function AdminPage() {
+  if (!photoManagerEnabled) notFound();
   return (
     <Suspense fallback={<p className="p-8 text-center">Loading…</p>}>
       <AdminContent />

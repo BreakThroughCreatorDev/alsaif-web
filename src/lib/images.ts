@@ -1,6 +1,7 @@
 import { list } from "@vercel/blob";
 import { cacheLife, cacheTag } from "next/cache";
 import type { L, Locale } from "@/i18n/config";
+import { photoManagerEnabled } from "@/lib/launch";
 
 /**
  * Photo library.
@@ -77,7 +78,7 @@ export async function getUploadedPhotos(): Promise<Partial<Record<PhotoKey, stri
   "use cache";
   cacheTag(PHOTOS_TAG);
   // Without Blob storage configured (e.g. local development) only stock photos are used.
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+  if (!photoManagerEnabled || !process.env.BLOB_READ_WRITE_TOKEN) {
     cacheLife("max");
     return {};
   }

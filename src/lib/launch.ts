@@ -15,3 +15,12 @@ export const homeOnly = true;
 export function isPageEnabled(path: string) {
   return !homeOnly || path === "/" || path === "";
 }
+
+/**
+ * Photo manager switch. While false:
+ *  - /admin and its upload API return "not found";
+ *  - the site shows only the built-in photos (any uploaded photos are ignored).
+ *
+ * Set it to true to turn the photo manager back on (see "Changing photos" in README.md).
+ */
+export const photoManagerEnabled = false;

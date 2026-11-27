@@ -2,12 +2,14 @@ import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/admin-auth";
 import { BLOB_PREFIX, isPhotoKey } from "@/lib/images";
+import { photoManagerEnabled } from "@/lib/launch";
 
 /**
  * Issues short-lived upload tokens so the /admin page can send photos straight
  * from the browser to Vercel Blob (no size limit from the server in between).
  */
 export async function POST(request: Request) {
+  if (!photoManagerEnabled) return NextResponse.json({ error: "Not found." }, { status: 404 });
   const body = (await request.json()) as HandleUploadBody;
   try {
     const result = await handleUpload({
