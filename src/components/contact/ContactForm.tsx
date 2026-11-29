@@ -21,7 +21,7 @@ type Status = "idle" | "sending" | "success" | "error";
 type FormError = keyof Dictionary["form"]["errors"];
 export type ServiceOptionGroup = { id: string; name: string; services: { slug: string; name: string }[] };
 
-const empty = { name: "", company: "", email: "", phone: "", location: "", message: "", website: "" };
+const empty = { name: "", company: "", email: "", phone: "", contactPerson: "", contactNumber: "", location: "", message: "", website: "" };
 type Values = typeof empty;
 
 const noSubscribe = () => () => {};
@@ -30,9 +30,9 @@ const readServiceParam = () => new URLSearchParams(window.location.search).get("
 const formatSize = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
 
 /**
- * Quote request form (requirements document, "Quote request form"):
- * name, company, phone, email, services (multi-select), project location,
- * message and plans/photos upload.
+ * Enquiry form (client's "Website Content" document, Nov 2026): full name, phone,
+ * email, company, contact number, contact person, service (drop-down), project
+ * location, message and drawings/photos upload.
  *
  * Validates in the browser (on blur and on submit) with the same rules the
  * server uses, then POSTs multipart form data to /api/contact and shows
@@ -44,7 +44,7 @@ export function ContactForm({ locale, t, serviceGroups }: { locale: Locale; t: D
   // null = the visitor has not changed the selection yet: use ?service=<slug> from the URL.
   const [picked, setServices] = useState<string[] | null>(null);
   const urlService = useSyncExternalStore(noSubscribe, readServiceParam, () => null);
-  const services = picked ?? (urlService && serviceGroups.some((g) => g.services.some((s) => s.slug === urlService)) ? [urlService] : []);
+  const services = picked ?? (urlService && (urlService === "other" || serviceGroups.some((g) => g.services.some((s) => s.slug === urlService))) ? [urlService] : []);
   const [files, setFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -58,7 +58,10 @@ export function ContactForm({ locale, t, serviceGroups }: { locale: Locale; t: D
 
   const onBlur = (field: TextField) => setErrors((e) => ({ ...e, [field]: validateField(field, values[field].trim()) }));
 
-  const toggleService = (slug: string) => setServices(services.includes(slug) ? services.filter((s) => s !== slug) : [...services, slug]);
+  const chooseService = (slug: string) => {
+    setServices(slug ? [slug] : []);
+    setErrors((e) => ({ ...e, services: slug ? undefined : "serviceRequired" }));
+  };
 
   const setFileList = (next: File[]) => {
     setFiles(next);
@@ -79,7 +82,7 @@ export function ContactForm({ locale, t, serviceGroups }: { locale: Locale; t: D
     setErrors(found);
     if (Object.values(found).some(Boolean)) {
       setFormError("fixFields");
-      const first = [...textFields, "files" as const].find((f) => found[f]);
+      const first = [...textFields, "services" as const, "files" as const].find((f) => found[f]);
       if (first) document.getElementById(`cf-${first}`)?.focus();
       return;
     }
@@ -181,42 +184,36 @@ export function ContactForm({ locale, t, serviceGroups }: { locale: Locale; t: D
 
       <div className="grid gap-5 sm:grid-cols-2">
         {text("name", t.name, { autoComplete: "name", max: limits.name, placeholder: t.namePlaceholder })}
-        {text("company", t.company, { optional: true, autoComplete: "organization", max: limits.company, placeholder: t.companyPlaceholder })}
+        {text("phone", t.phone, { type: "tel", autoComplete: "tel", inputMode: "tel", ltr: true, max: 30, placeholder: t.phonePlaceholder })}
         {text("email", t.email, { type: "email", autoComplete: "email", ltr: true, max: limits.email, placeholder: t.emailPlaceholder })}
-        {text("phone", t.phone, { optional: true, type: "tel", autoComplete: "tel", inputMode: "tel", ltr: true, max: 30, placeholder: t.phonePlaceholder })}
+        {text("company", t.company, { autoComplete: "organization", max: limits.company, placeholder: t.companyPlaceholder })}
+        {text("contactNumber", t.contactNumber, { type: "tel", inputMode: "tel", ltr: true, max: 30, placeholder: t.phonePlaceholder })}
+        {text("contactPerson", t.contactPerson, { max: limits.name, placeholder: t.contactPersonPlaceholder })}
 
-        {/* Services: multi-select as checkbox chips, grouped like the Services hub */}
-        <fieldset className="sm:col-span-2">
-          <legend className="mb-1 text-sm font-semibold">
-            {t.services} <span className="font-normal text-muted">({t.optional})</span>
-          </legend>
-          <p className="mb-3 text-sm text-muted">{t.servicesHint}</p>
-          <div className="grid gap-4">
+        {/* Service required: one choice from the 15 services (grouped) or "Other" */}
+        <div className="sm:col-span-2">
+          {labelFor("services", t.services, false)}
+          <select
+            id="cf-services"
+            name="services"
+            value={services[0] ?? ""}
+            onChange={(e) => chooseService(e.target.value)}
+            required
+            className={`${inputClass("services")} h-13`}
+            {...a11y("services")}
+          >
+            <option value="" disabled>{t.servicesPlaceholder}</option>
             {serviceGroups.map((g) => (
-              <div key={g.id}>
-                <p className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.1em] text-brand uppercase">
-                  <span className="size-1.5 bg-leaf" aria-hidden="true" />
-                  {g.name}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {g.services.map((s) => {
-                    const checked = services.includes(s.slug);
-                    return (
-                      <label
-                        key={s.slug}
-                        className={`inline-flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] px-3.5 py-2 text-sm font-medium transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-leaf ${checked ? "border-brand bg-brand text-white" : "border-frame bg-[#FAFBF8] hover:border-brand"}`}
-                      >
-                        <input type="checkbox" name="services" value={s.slug} checked={checked} onChange={() => toggleService(s.slug)} className="sr-only" />
-                        {checked && <Icon name="check" className="size-4" />}
-                        {s.name}
-                      </label>
-                    );
-                  })}
-                </div>
-              </div>
+              <optgroup key={g.id} label={g.name}>
+                {g.services.map((s) => (
+                  <option key={s.slug} value={s.slug}>{s.name}</option>
+                ))}
+              </optgroup>
             ))}
-          </div>
-        </fieldset>
+            <option value="other">{t.serviceOther}</option>
+          </select>
+          {errorText("services")}
+        </div>
 
         <div className="sm:col-span-2">
           {text("location", t.location, { optional: true, autoComplete: "address-level2", max: limits.location, placeholder: t.locationPlaceholder })}

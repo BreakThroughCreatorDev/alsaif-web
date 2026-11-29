@@ -1,36 +1,32 @@
 import type { L } from "@/i18n/config";
 
 /**
- * "Our Services" text, word for word from the company profile (brochure page 3).
- * Only the known brochure errors are corrected: Arabic words printed without
- * spaces (e.g. "التصميماتالداخلية", "شبكاتالبيانات") are separated.
- * Must still be checked by a native Arabic reader before launch.
+ * Services page introduction, from the client's "Website Content" document (Nov 2026).
+ * Arabic must still be checked by a native Arabic reader before launch.
  */
 export const ourServicesIntro: { en: string[]; ar: string[] } = {
   en: [
-    "With a commitment to excellence and a passion for craftsmanship, we offer a diverse range of services tailored to meet all your design and construction needs.",
-    "At Al Saif, we understand that every space is unique, and that's why we provide a wide array of services to transform your vision into reality. From conceptualization to execution, our team of skilled professionals is dedicated to delivering top-notch results that exceed your expectations.",
+    "With a commitment to excellence and a passion for craftsmanship, we offer a wide range of services for every design and construction need. Every space is unique, so we tailor each solution to your vision, budget and timeline. From concept to execution, our skilled team delivers results that exceed expectations.",
   ],
   ar: [
-    "بالتزامنا بالتميز وشغفنا بالحرفية، نقدم مجموعة متنوعة من الخدمات المصممة لتلبية جميع احتياجاتكم في التصميم والبناء.",
-    "في شركة السيف، ندرك أن كل مساحة فريدة من نوعها، ولهذا السبب نوفر مجموعة واسعة من الخدمات لتحويل رؤيتكم إلى واقع. من التخطيط إلى التنفيذ، يكرس فريقنا من المهنيين المهرة جهوده لتقديم نتائج عالية الجودة تتجاوز توقعاتكم.",
+    "بالتزامنا بالتميز وشغفنا بالحرفية، نقدم مجموعة واسعة من الخدمات لكل احتياجات التصميم والبناء. لكل مساحة طابعها الخاص، لذلك نصمم كل حل وفق رؤيتكم وميزانيتكم وجدولكم الزمني. ومن الفكرة إلى التنفيذ، يقدم فريقنا الماهر نتائج تفوق التوقعات.",
   ],
 };
 
-export const undertakeHeading: L = { en: "We undertake all kinds", ar: "نتعهد بجميع أنواع" };
+export const undertakeHeading: L = { en: "We take on all kinds of", ar: "نتولى جميع أنواع" };
 
-/** The brochure's list, in its order, each linked to its service page. */
+/** The document's list, in its order, each linked to its service page. */
 export const undertakeList: { slug: string; label: L }[] = [
-  { slug: "interior-designs", label: { en: "Interior designs", ar: "التصميمات الداخلية" } },
-  { slug: "gypsum-work", label: { en: "Gypsum work", ar: "أعمال الجبس" } },
-  { slug: "false-ceiling", label: { en: "False ceiling", ar: "سقف معلق" } },
-  { slug: "glass-partition", label: { en: "Partition", ar: "التقسيم" } },
-  { slug: "carpentry-work", label: { en: "Carpentry work", ar: "أعمال النجارة" } },
+  { slug: "interior-design-and-turnkey", label: { en: "Interior design", ar: "التصميم الداخلي" } },
+  { slug: "gypsum-and-false-ceilings", label: { en: "Gypsum work", ar: "أعمال الجبس" } },
+  { slug: "gypsum-and-false-ceilings", label: { en: "False ceilings", ar: "الأسقف المستعارة" } },
+  { slug: "glass-partitions", label: { en: "Partitions", ar: "القواطع" } },
+  { slug: "carpentry-works", label: { en: "Carpentry", ar: "النجارة" } },
   { slug: "flooring", label: { en: "Flooring", ar: "الأرضيات" } },
-  { slug: "window-curtains-and-folds", label: { en: "Window curtains & Folds", ar: "ستائر النافذة والطيات" } },
-  { slug: "toughened-glass", label: { en: "Toughened glass", ar: "زجاج مقوى" } },
-  { slug: "steel-and-aluminium-fabrication", label: { en: "Steel & Aluminum fabrication", ar: "تصنيع الحديد والألمنيوم" } },
-  { slug: "electrical", label: { en: "Electrical", ar: "الكهرباء" } },
+  { slug: "curtains-and-blinds", label: { en: "Curtains and blinds", ar: "الستائر والبرادي" } },
+  { slug: "toughened-glass", label: { en: "Toughened glass", ar: "الزجاج المقسّى" } },
+  { slug: "steel-and-aluminium-fabrication", label: { en: "Steel and aluminium fabrication", ar: "تصنيع الحديد والألمنيوم" } },
+  { slug: "electrical", label: { en: "Electrical", ar: "الأعمال الكهربائية" } },
   { slug: "data-networking", label: { en: "Data networking", ar: "شبكات البيانات" } },
-  { slug: "civil-and-maintenance", label: { en: "Civil & maintenance work", ar: "الأعمال المدنية وأعمال الصيانة" } },
+  { slug: "civil-and-maintenance", label: { en: "Civil and maintenance work", ar: "الأعمال المدنية والصيانة" } },
 ];

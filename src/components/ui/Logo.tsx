@@ -1,30 +1,28 @@
+import Image from "next/image";
 import Link from "next/link";
 import { href, type Locale } from "@/i18n/config";
 
 /**
- * Text logo placeholder until Al Saif supplies its vector logo
- * (requirements: content checklist).
+ * Al Saif logo (green #599e4d, blue #339acb) from public/images/logo.png.
+ * On dark backgrounds (tone="light") it sits on a white card, because the
+ * "INTERIOR & CARPENTRY" line is black.
+ * Replace logo.png with a higher-resolution version (or an SVG) when available.
  */
-export function Logo({ locale, tone = "dark" }: { locale: Locale; tone?: "dark" | "light" }) {
-  // One language per page: the Arabic logo text shows on Arabic pages only.
-  const primary = locale === "ar" ? "شركة السيف" : "AL SAIF";
-  const secondary = locale === "ar" ? "" : "INTERIOR";
+export function Logo({ locale, tone = "dark", priority = false }: { locale: Locale; tone?: "dark" | "light"; priority?: boolean }) {
   return (
-    <Link href={href(locale)} className="flex items-center gap-3" aria-label={locale === "ar" ? "السيف – الرئيسية" : "Al Saif – Home"}>
-      <span className="relative grid size-11 place-items-center rounded-xl bg-brand text-xl font-extrabold text-white">
-        {locale === "ar" ? "س" : "S"}
-        <span className="absolute -end-1 -bottom-1 size-3.5 rounded-[3px] bg-leaf" aria-hidden="true" />
-      </span>
-      <span className="leading-tight">
-        <span className={`block text-lg font-bold ${locale === "en" ? "tracking-[0.08em]" : ""} ${tone === "light" ? "text-white" : "text-ink"}`}>
-          {primary}
-        </span>
-        {secondary && (
-          <span className={`block text-[13px] ${locale === "en" ? "tracking-[0.18em]" : ""} ${tone === "light" ? "text-leaf-light" : "text-muted"}`}>
-            {secondary}
-          </span>
-        )}
-      </span>
+    <Link
+      href={href(locale)}
+      className={`inline-flex shrink-0 items-center ${tone === "light" ? "rounded-xl bg-white px-3 py-2" : ""}`}
+      aria-label={locale === "ar" ? "السيف – الرئيسية" : "Al Saif – Home"}
+    >
+      <Image
+        src="/images/logo.png"
+        alt={locale === "ar" ? "السيف للديكور والنجارة" : "Al Saif Interior & Carpentry"}
+        width={878}
+        height={215}
+        priority={priority}
+        className="h-12 w-auto sm:h-14"
+      />
     </Link>
   );
 }

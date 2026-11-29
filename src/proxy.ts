@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale, localeCookie, locales, type Locale } from "@/i18n/config";
 import { isPageEnabled } from "@/lib/launch";
+import { projects } from "@/lib/projects";
 import { services } from "@/lib/services";
 
 /**
@@ -30,6 +31,7 @@ function preferredLocale(request: NextRequest): Locale {
 }
 
 const serviceSlugs = new Set(services.map((s) => s.slug));
+const projectSlugs = new Set(projects.map((p) => p.slug));
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -44,10 +46,10 @@ export function proxy(request: NextRequest) {
       url.search = "";
       return NextResponse.redirect(url, 307);
     }
-    // Unknown service slugs: rewrite to a non-existent route so the visitor
-    // gets the 404 page with a real 404 status (not a 200 "soft 404").
-    const match = pathname.match(/^\/(en|ar)\/services\/([^/]+)\/?$/);
-    if (match && !serviceSlugs.has(match[2])) {
+    // Unknown service or project slugs: rewrite to a non-existent route so the
+    // visitor gets the 404 page with a real 404 status (not a 200 "soft 404").
+    const match = pathname.match(/^\/(en|ar)\/(services|projects)\/([^/]+)\/?$/);
+    if (match && !(match[2] === "services" ? serviceSlugs : projectSlugs).has(match[3])) {
       return NextResponse.rewrite(new URL(`/${match[1]}/_not-found`, request.url));
     }
     return;

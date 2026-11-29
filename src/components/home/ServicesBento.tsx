@@ -18,8 +18,8 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
  * with the "made to measure" quote card.
  */
 const spans: Record<ServiceGroup, number[]> = {
-  products: [2, 1, 1, 2, 1, 1],
-  "fit-out": [2, 1, 1, 2, 2, 1],
+  products: [2, 1, 1, 2, 2],
+  "fit-out": [2, 1, 1, 1, 1],
   technical: [2, 1, 1, 1, 1],
 };
 
@@ -29,7 +29,7 @@ function chipsOf(service: Service, locale: Locale) {
   return items.every((i) => i.en.length <= 18) ? items.map((i) => i[locale]) : [];
 }
 
-async function BentoCard({ service, code, wide, locale, t, priority }: { service: Service; code: string; wide: boolean; locale: Locale; t: Dictionary; priority: boolean }) {
+async function BentoCard({ service, wide, locale, priority }: { service: Service; wide: boolean; locale: Locale; priority: boolean }) {
   const photo = await getPhotoFn();
   const img = photo(service.image, locale);
   const chips = chipsOf(service, locale);
@@ -49,10 +49,6 @@ async function BentoCard({ service, code, wide, locale, t, priority }: { service
       />
       <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,56,46,0.05)_0%,rgba(6,56,46,0.35)_40%,rgba(6,56,46,0.92)_100%)]" aria-hidden="true" />
 
-      <span className="absolute start-4 top-4 rounded-full bg-brand-deep/85 px-2.5 py-1 text-[11px] font-bold tracking-wide text-leaf-light">{code}</span>
-      {service.madeInOman && (
-        <span className="absolute end-4 top-4 rounded-full bg-leaf px-3 py-1 text-xs font-bold text-brand-deep">{t.common.madeInOman}</span>
-      )}
 
       <div className={`relative p-5 pe-20 ${wide ? "sm:p-6 sm:pe-24" : ""}`}>
         <h3 className={`font-bold leading-tight ${wide ? "text-2xl sm:text-[1.75rem]" : "text-xl sm:text-[1.35rem]"}`}>{service.name[locale]}</h3>
@@ -91,17 +87,12 @@ export function ServicesBento({ locale, t }: { locale: Locale; t: Dictionary }) 
 
         {serviceGroups.map((g, gi) => {
           const list = servicesInGroup(g.id);
-          const letter = String.fromCharCode(65 + gi);
           return (
             <div key={g.id} className="mb-14 last:mb-0">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <h3 className="flex items-center gap-2.5 text-lg font-bold">
-                  <span className="grid size-6 place-items-center rounded-full bg-brand text-[11px] font-bold text-white" aria-hidden="true">{letter}</span>
+                <h3 className="text-lg font-bold">
                   {g.name[locale]}
                 </h3>
-                <span className="text-sm text-muted">
-                  {list.length} {t.home.groupMeta[g.id]}
-                </span>
               </div>
 
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
@@ -109,7 +100,7 @@ export function ServicesBento({ locale, t }: { locale: Locale; t: Dictionary }) 
                   const span = spans[g.id][i] ?? 1;
                   return (
                     <li key={s.slug} className={span === 2 ? `${spanClass(2)} lg:col-span-2` : ""}>
-                      <BentoCard service={s} code={`${letter}${i + 1}`} wide={span === 2} locale={locale} t={t} priority={gi === 0 && i < 2} />
+                      <BentoCard service={s} wide={span === 2} locale={locale} priority={gi === 0 && i < 2} />
                     </li>
                   );
                 })}

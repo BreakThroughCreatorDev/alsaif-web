@@ -22,9 +22,10 @@ type Props = {
   badge: React.ReactNode;
 };
 
-const INTERVAL = 6000;
+/** Time each slide is shown (ms). */
+const INTERVAL = 5000;
 
-/** Full-width image carousel with auto-play (paused on hover/focus or reduced motion). */
+/** Full-width image carousel with auto-play (paused while a control has keyboard focus, or with reduced motion). */
 export function HeroCarousel({ slides, quote, labels, rtl, badge }: Props) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -32,17 +33,16 @@ export function HeroCarousel({ slides, quote, labels, rtl, badge }: Props) {
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % slides.length), INTERVAL);
-    return () => window.clearInterval(id);
-  }, [paused, slides.length]);
+    // Restarts on every slide change, so a slide picked by hand also gets the full time.
+    const id = window.setTimeout(() => setIndex((i) => (i + 1) % slides.length), INTERVAL);
+    return () => window.clearTimeout(id);
+  }, [index, paused, slides.length]);
 
   return (
     <section
       aria-roledescription="carousel"
       className="relative overflow-hidden bg-brand-deep md:mx-4 md:mt-4 md:rounded-[26px]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
+      onFocusCapture={(e) => setPaused(e.target.matches(":focus-visible"))}
       onBlurCapture={() => setPaused(false)}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(rtl ? index - 1 : index + 1);

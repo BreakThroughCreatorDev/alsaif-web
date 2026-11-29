@@ -1,110 +1,76 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { Lightbox } from "@/components/ui/Lightbox";
 
 export type GalleryProject = {
   slug: string;
+  href: string;
   name: string;
-  serviceSlug: string;
-  serviceName: string;
-  clientType: string;
-  clientTypeLabel: string;
-  image: { src: string; alt: string };
+  location: string;
+  category: string;
+  categoryLabel: string;
+  photos: number;
+  cover: { src: string; alt: string };
 };
 
-type Props = {
-  projects: GalleryProject[];
-  services: { slug: string; name: string }[];
-  clientTypes: { id: string; label: string }[];
-  labels: { filterService: string; filterClient: string; all: string; empty: string; count: string; enlarge: string; close: string; previous: string; next: string };
-  rtl: boolean;
-};
+type Labels = { all: string; category: string; photos: string; empty: string; viewProject: string };
 
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`rounded-full border-[1.5px] px-4 py-2 text-sm font-semibold transition-colors ${active ? "border-brand bg-brand text-white" : "border-frame bg-white hover:border-brand"}`}
-    >
-      {children}
-    </button>
-  );
-}
-
-/** Filterable project gallery (by service and client type) with a captioned lightbox. */
-export function ProjectGallery({ projects, services, clientTypes, labels, rtl }: Props) {
-  const [service, setService] = useState("all");
-  const [client, setClient] = useState("all");
-  const [open, setOpen] = useState<number | null>(null);
-
-  const visible = useMemo(
-    () => projects.filter((p) => (service === "all" || p.serviceSlug === service) && (client === "all" || p.clientType === client)),
-    [projects, service, client],
-  );
+/** Recent projects with category tabs; each card links to the project's own page. */
+export function ProjectGallery({ projects, categories, labels }: { projects: GalleryProject[]; categories: { id: string; label: string }[]; labels: Labels }) {
+  const [category, setCategory] = useState("all");
+  const visible = useMemo(() => projects.filter((p) => category === "all" || p.category === category), [projects, category]);
+  const tabs = [{ id: "all", label: labels.all }, ...categories.filter((c) => projects.some((p) => p.category === c.id))];
 
   return (
     <div>
-      <div className="mb-10 grid gap-5 rounded-[22px] bg-mist p-5 sm:p-6 lg:grid-cols-2">
-        <fieldset>
-          <legend className="mb-2.5 text-xs font-bold tracking-[0.12em] text-brand uppercase">{labels.filterService}</legend>
-          <div className="flex flex-wrap gap-2">
-            <Chip active={service === "all"} onClick={() => setService("all")}>{labels.all}</Chip>
-            {services.map((s) => (
-              <Chip key={s.slug} active={service === s.slug} onClick={() => setService(s.slug)}>{s.name}</Chip>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend className="mb-2.5 text-xs font-bold tracking-[0.12em] text-brand uppercase">{labels.filterClient}</legend>
-          <div className="flex flex-wrap gap-2">
-            <Chip active={client === "all"} onClick={() => setClient("all")}>{labels.all}</Chip>
-            {clientTypes.map((c) => (
-              <Chip key={c.id} active={client === c.id} onClick={() => setClient(c.id)}>{c.label}</Chip>
-            ))}
-          </div>
-        </fieldset>
+      <div role="tablist" aria-label={labels.category} className="mb-10 flex flex-wrap justify-center gap-2">
+        {tabs.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            role="tab"
+            aria-selected={category === c.id}
+            onClick={() => setCategory(c.id)}
+            className={`rounded-full border-[1.5px] px-4 py-2 text-sm font-semibold transition-colors ${category === c.id ? "border-brand bg-brand text-white" : "border-frame bg-white hover:border-brand"}`}
+          >
+            {c.label}
+          </button>
+        ))}
       </div>
-
-      <p className="mb-5 text-sm text-muted" aria-live="polite">
-        {visible.length} {labels.count}
-      </p>
 
       {visible.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-frame p-10 text-center text-muted">{labels.empty}</p>
       ) : (
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((p, i) => (
+          {visible.map((p) => (
             <li key={p.slug}>
-              <button type="button" onClick={() => setOpen(i)} className="group block w-full text-start" aria-label={`${labels.enlarge}: ${p.name}`}>
-                <div className="rounded-[24px] bg-frame p-2.5">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                    <Image src={p.image.src} alt={p.image.alt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                    <span className="absolute start-3 top-3 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand">{p.serviceName}</span>
-                    <span className="absolute end-3 bottom-3 grid size-10 place-items-center rounded-full bg-white/90 text-brand opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                      <Icon name="expand" className="size-5" />
+              <Link href={p.href} className="group block h-full overflow-hidden rounded-[22px] bg-[#1b1c1b] text-white">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image src={p.cover.src} alt={p.cover.alt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span className="absolute start-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-bold text-brand">{p.categoryLabel}</span>
+                  {p.photos > 1 && (
+                    <span className="absolute end-3 top-3 flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-xs font-semibold">
+                      <Icon name="expand" className="size-3.5" /> {p.photos} {labels.photos}
                     </span>
-                  </div>
+                  )}
                 </div>
-                <p className="mt-3.5 text-lg font-bold">{p.name}</p>
-                <p className="text-sm text-muted">{p.clientTypeLabel}</p>
-              </button>
+                <div className="px-5 py-4">
+                  <p className="text-lg font-bold leading-snug">{p.name}</p>
+                  <p className="mt-1.5 flex items-center gap-1.5 text-sm text-white/75">
+                    <Icon name="pin" className="size-4 shrink-0 text-leaf" /> {p.location}
+                  </p>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-leaf">
+                    {labels.viewProject} <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" flip />
+                  </span>
+                </div>
+              </Link>
             </li>
           ))}
         </ul>
       )}
-
-      <Lightbox
-        items={visible.map((p) => ({ src: p.image.src, alt: p.image.alt, caption: `${p.name} · ${p.serviceName}` }))}
-        index={open}
-        onChange={setOpen}
-        labels={labels}
-        rtl={rtl}
-      />
     </div>
   );
 }

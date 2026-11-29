@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useRef } from "react";
 import { Icon } from "@/components/ui/Icon";
 
-export type CarouselProject = { slug: string; name: string; service: string; href?: string; image: { src: string; alt: string } };
+export type CarouselProject = { slug: string; name: string; service?: string; href?: string; image: { src: string; alt: string } };
 
 /**
- * Horizontally scrolling project cards with arrow buttons.
+ * Horizontally scrolling photo cards (projects or facilities) with arrow buttons.
  * Uses native scroll-snap, so it also works with touch swipe and mirrors in RTL.
  */
 export function ProjectsCarousel({ items, labels, rtl }: { items: CarouselProject[]; labels: { previous: string; next: string }; rtl: boolean }) {
@@ -39,7 +39,7 @@ export function ProjectsCarousel({ items, labels, rtl }: { items: CarouselProjec
               <Link href={p.href} className="group block">
               <div className="relative aspect-[4/3.3] overflow-hidden rounded-[22px] bg-frame">
                 <Image src={p.image.src} alt={p.image.alt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 82vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                <span className="absolute start-3.5 top-3.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand">{p.service}</span>
+                {p.service ? <span className="absolute start-3.5 top-3.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand">{p.service}</span> : null}
                 <span className="absolute end-3.5 bottom-3.5 grid size-11 place-items-center rounded-full bg-white text-brand shadow-md transition-colors group-hover:bg-leaf">
                   <Icon name="arrow" className="size-5" flip />
                 </span>
@@ -50,10 +50,7 @@ export function ProjectsCarousel({ items, labels, rtl }: { items: CarouselProjec
               <div className="group block">
               <div className="relative aspect-[4/3.3] overflow-hidden rounded-[22px] bg-frame">
                 <Image src={p.image.src} alt={p.image.alt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 82vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                <span className="absolute start-3.5 top-3.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand">{p.service}</span>
-                <span className="absolute end-3.5 bottom-3.5 grid size-11 place-items-center rounded-full bg-white text-brand shadow-md transition-colors group-hover:bg-leaf">
-                  <Icon name="arrow" className="size-5" flip />
-                </span>
+                {p.service ? <span className="absolute start-3.5 top-3.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand">{p.service}</span> : null}
               </div>
               <p className="mt-4 text-xl font-bold">{p.name}</p>
             </div>

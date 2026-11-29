@@ -17,9 +17,6 @@ export async function ServiceCard({ service, locale, t, priority = false }: { se
     >
       <div className="relative m-2.5 mb-0 aspect-[16/11] overflow-hidden rounded-2xl">
         <Image src={img.src} alt={img.alt} fill priority={priority} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-        {service.madeInOman && (
-          <span className="absolute start-3.5 top-3.5 rounded-full bg-leaf px-3 py-1.5 text-xs font-bold text-brand-deep">{t.common.madeInOman}</span>
-        )}
         <span className="absolute end-3.5 bottom-3.5 grid size-11 place-items-center rounded-full bg-white text-brand shadow-md transition-colors group-hover:bg-leaf">
           <Icon name="arrow" className="size-5" flip />
         </span>

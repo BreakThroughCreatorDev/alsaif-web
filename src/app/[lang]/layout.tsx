@@ -56,7 +56,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
             phoneDisplay: site.contact.phoneDisplay,
             phoneHref: `tel:${site.contact.phoneE164}`,
             whatsappHref: whatsappLink(t.common.whatsappMessage),
-            hours: site.contact.hours[locale],
+            email: site.contact.email,
           }}
         />
         <main id="main" className="flex-1">

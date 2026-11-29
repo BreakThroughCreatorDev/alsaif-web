@@ -48,11 +48,11 @@ const safeName = (name: string) => name.replace(/[^\w.\-]+/g, "_").slice(-80) ||
  * the email copy. Returns false if storing failed.
  */
 async function storeLead(id: string, lead: object, files: File[]) {
-  const dir = path.resolve(process.env.LEADS_DIR ?? path.join(process.cwd(), ".data", "leads"), id);
+  const dir = path.resolve(process.env.LEADS_DIR ?? path.join(/* turbopackIgnore: true */ process.cwd(), ".data", "leads"), id);
   try {
-    await mkdir(dir, { recursive: true });
-    for (const f of files) await writeFile(path.join(dir, safeName(f.name)), Buffer.from(await f.arrayBuffer()));
-    await writeFile(path.join(dir, "lead.json"), JSON.stringify(lead, null, 2));
+    await mkdir(/* turbopackIgnore: true */ dir, { recursive: true });
+    for (const f of files) await writeFile(path.join(/* turbopackIgnore: true */ dir, safeName(f.name)), Buffer.from(await f.arrayBuffer()));
+    await writeFile(path.join(/* turbopackIgnore: true */ dir, "lead.json"), JSON.stringify(lead, null, 2));
     return true;
   } catch (err) {
     console.error("[contact] Could not store lead", err);
@@ -81,7 +81,7 @@ export async function POST(request: Request) {
   }
 
   const raw: Record<string, unknown> = {};
-  for (const key of ["name", "company", "email", "phone", "location", "message", "website", "lang"]) raw[key] = form.get(key);
+  for (const key of ["name", "company", "email", "phone", "contactPerson", "contactNumber", "location", "message", "website", "lang"]) raw[key] = form.get(key);
   raw.services = form.getAll("services");
   const files = form.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);
 
@@ -97,7 +97,7 @@ export async function POST(request: Request) {
   if (rateLimited(ip)) return Response.json({ error: "rate_limited" }, { status: 429 });
 
   // Keep only real services, by their English name for the sales team.
-  const serviceNames = data.services.map((s) => getService(s)?.name.en).filter((s): s is string => Boolean(s));
+  const serviceNames = data.services.map((s) => (s === "other" ? "Other" : getService(s)?.name.en)).filter((s): s is string => Boolean(s));
 
   const receivedAt = new Date();
   const id = `${receivedAt.toISOString().replace(/[:.]/g, "-")}-${Math.random().toString(36).slice(2, 8)}`;
@@ -125,9 +125,11 @@ export async function POST(request: Request) {
 
   const text = [
     `Name: ${data.name}`,
-    `Company: ${data.company || "-"}`,
+    `Company: ${data.company}`,
     `Email: ${data.email}`,
-    `Phone: ${data.phone || "-"}`,
+    `Phone: ${data.phone}`,
+    `Contact person: ${data.contactPerson}`,
+    `Contact number: ${data.contactNumber}`,
     `Services: ${serviceNames.join(", ") || "-"}`,
     `Project location: ${data.location || "-"}`,
     `Files: ${files.map((f) => f.name).join(", ") || "-"}`,
@@ -161,7 +163,7 @@ export async function POST(request: Request) {
       from,
       to: [data.email],
       subject: c.subject,
-      text: [`${c.greeting} ${data.name},`, "", c.body, "", serviceNames.length ? `${c.servicesLabel}: ${data.services.map((s) => getService(s)?.name[lang]).filter(Boolean).join(lang === "ar" ? "، " : ", ")}` : "", `${c.reference}: ${id}`, "", c.signoff].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n"),
+      text: [`${c.greeting} ${data.name},`, "", c.body, "", serviceNames.length ? `${c.servicesLabel}: ${data.services.map((s) => (s === "other" ? c.other : getService(s)?.name[lang])).filter(Boolean).join(lang === "ar" ? "، " : ", ")}` : "", `${c.reference}: ${id}`, "", c.signoff].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n"),
     });
   } catch (err) {
     console.warn("[contact] Confirmation email failed", err);

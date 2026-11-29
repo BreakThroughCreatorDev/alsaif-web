@@ -2,15 +2,13 @@ import type { L } from "@/i18n/config";
 import type { PhotoKey } from "./images";
 
 /**
- * The 17 services from the company profile, grouped as in the requirements
- * document's sitemap (Products / Fit-out and finishing / Technical and site works).
+ * The 15 services, in 3 groups (Products / Fit-out and finishing / Technical
+ * and site works).
  *
- * English wording follows the "Page-by-page content" table of the requirements
- * document. Known brochure copy errors are corrected ("Furnitures" ->
- * "Furniture", "Sultante" -> "Sultanate"). The Arabic text was written for this
- * build and MUST be reviewed by a native Arabic speaker before launch (the
- * requirements forbid machine translation and ask for the brochure's own
- * Arabic copy to be reused where it exists).
+ * English wording comes from the client's "Website Content" document
+ * (Nov 2026), with only obvious typos corrected. Each service has an intro
+ * paragraph and four feature bullets. The Arabic text was written for this
+ * build and MUST still be reviewed by a native Arabic speaker before launch.
  */
 export type ServiceGroup = "products" | "fit-out" | "technical";
 
@@ -20,7 +18,9 @@ export type Service = {
   /** Company profile page the content comes from; undefined = no brochure page. */
   brochurePage?: number;
   name: L;
+  /** One short sentence, used on cards. */
   summary: L;
+  /** The service description paragraph. */
   intro: L;
   body: L[];
   features: L[];
@@ -29,8 +29,6 @@ export type Service = {
   fireResistance?: boolean;
   image: PhotoKey;
   gallery: PhotoKey[];
-  /** True where the brochure has no page and Al Saif must supply content. */
-  contentPending?: boolean;
 };
 
 export const serviceGroups: { id: ServiceGroup; name: L; text: L }[] = [
@@ -58,267 +56,232 @@ export const services: Service[] = [
     group: "products",
     brochurePage: 5,
     name: { en: "Wooden Doors", ar: "الأبواب الخشبية" },
-    summary: { en: "Leading wooden door manufacturer in Oman, with fire resistance capability and certificate sticker.", ar: "الشركة الرائدة في تصنيع الأبواب الخشبية في عُمان، مع قدرة على مقاومة الحريق وملصق الشهادة." },
-    intro: {
-      en: "Al Saif is a leading wooden door manufacturer in Oman. Our doors are made in our own production facility and carry the Made in Oman mark.",
-      ar: "شركة السيف من الشركات الرائدة في تصنيع الأبواب الخشبية في عُمان. تُصنع أبوابنا في مصنعنا الخاص وتحمل علامة صُنع في عُمان.",
+    summary: {
+      en: "Leading wooden door manufacturer in Oman, with fire-rated doors made to your size.",
+      ar: "من الشركات الرائدة في تصنيع الأبواب الخشبية في عُمان، مع أبواب مقاومة للحريق حسب المقاس.",
     },
-    body: [
-      { en: "We manufacture wooden doors with fire resistance capability. Fire-rated doors are supplied with a certificate sticker.", ar: "نصنع أبواباً خشبية بقدرة على مقاومة الحريق، وتُورَّد الأبواب المقاومة للحريق مع ملصق الشهادة." },
-      { en: "Our range covers fire-rated doors, panic-bar doors, entrance doors and carved doors.", ar: "تشمل مجموعتنا الأبواب المقاومة للحريق، وأبواب قضيب الطوارئ، وأبواب المداخل، والأبواب المنحوتة." },
-    ],
+    intro: {
+      en: "We are one of the leading wooden door manufacturers in Oman. Every door is made in our own facility to your size, style and finish. Our doors offer fire resistance, and each certified door is supplied with a fire resistance certificate sticker for safety compliance.",
+      ar: "نحن من الشركات الرائدة في تصنيع الأبواب الخشبية في عُمان. يُصنع كل باب في مصنعنا الخاص وفق المقاس والطراز والتشطيب الذي تختاره. تتميز أبوابنا بمقاومة الحريق، ويُورَّد كل باب معتمد مع ملصق شهادة مقاومة الحريق لضمان الالتزام بمتطلبات السلامة.",
+    },
+    body: [],
     features: [
-      { en: "Fire resistance capability", ar: "القدرة على مقاومة الحريق" },
-      { en: "Certificate sticker on fire-rated doors", ar: "ملصق شهادة على الأبواب المقاومة للحريق" },
-      { en: "Made in Oman", ar: "صُنع في عُمان" },
-      { en: "Manufactured in our own facility", ar: "تُصنع في مصنعنا الخاص" },
+      { en: "Fire-rated doors with certificate sticker", ar: "أبواب مقاومة للحريق مع ملصق الشهادة" },
+      { en: "Internal, main entrance and office doors", ar: "أبواب داخلية وأبواب مداخل رئيسية وأبواب مكاتب" },
+      { en: "Flush, panelled, veneered, laminated and painted finishes", ar: "تشطيبات مسطحة ومكسوّة بالحشوات وبالقشرة الخشبية وبالرقائق ومدهونة" },
+      { en: "Door frames, architraves and ironmongery fitting", ar: "تركيب حلوق الأبواب والبراويز والإكسسوارات المعدنية" },
     ],
-    lists: [{
-      title: { en: "Door types", ar: "أنواع الأبواب" },
-      items: [
-        { en: "Fire-rated doors", ar: "أبواب مقاومة للحريق" },
-        { en: "Panic-bar doors", ar: "أبواب بقضيب طوارئ" },
-        { en: "Entrance doors", ar: "أبواب المداخل" },
-        { en: "Carved doors", ar: "أبواب منحوتة" },
-      ],
-    }],
-    madeInOman: true,
     fireResistance: true,
     image: "woodenDoor",
     gallery: ["woodenDoor", "woodCarving", "carpenterBench"],
-  },
-  {
-    slug: "glass-partition",
-    group: "products",
-    brochurePage: 6,
-    name: { en: "Glass Partition", ar: "القواطع الزجاجية" },
-    summary: { en: "Glass partitions for offices, commercial and residential spaces.", ar: "قواطع زجاجية للمكاتب والمساحات التجارية والسكنية." },
-    intro: {
-      en: "Our glass partitions are Made in Oman in our own facility, for offices, commercial and residential spaces.",
-      ar: "قواطعنا الزجاجية مصنوعة في عُمان داخل مصنعنا الخاص، للمكاتب والمساحات التجارية والسكنية.",
-    },
-    body: [
-      { en: "We manufacture and install glass partition systems with a range of profiles, from double glass frames to invisible frames under the ceiling and under the flooring.", ar: "نصنّع ونركّب أنظمة القواطع الزجاجية بمجموعة من المقاطع، من إطارات الزجاج المزدوج إلى الإطارات المخفية تحت السقف وتحت الأرضية." },
-    ],
-    features: [
-      { en: "Made in Oman in our own facility", ar: "صُنع في عُمان في مصنعنا الخاص" },
-      { en: "Offices, commercial and residential", ar: "للمكاتب والمساحات التجارية والسكنية" },
-      { en: "10 mm and 12 mm glass", ar: "زجاج بسماكة ١٠ و١٢ مم" },
-      { en: "Supply and installation", ar: "توريد وتركيب" },
-    ],
-    lists: [{
-      title: { en: "Profiles", ar: "المقاطع" },
-      items: [
-        { en: "Double glass frame 10/12 mm", ar: "إطار زجاج مزدوج ١٠/١٢ مم" },
-        { en: "Glass door frame 10/12 mm", ar: "إطار باب زجاجي ١٠/١٢ مم" },
-        { en: "Invisible frame under ceiling", ar: "إطار مخفي تحت السقف" },
-        { en: "Invisible frame under flooring", ar: "إطار مخفي تحت الأرضية" },
-      ],
-    }],
-    madeInOman: true,
-    image: "glassPartition",
-    gallery: ["glassPartition", "glassCorridor", "officeWarm"],
-  },
-  {
-    slug: "office-furniture",
-    group: "products",
-    brochurePage: 4,
-    name: { en: "Office Furniture", ar: "الأثاث المكتبي" },
-    summary: { en: "Modern office, collaborative workspace and home office solutions.", ar: "حلول للمكاتب الحديثة ومساحات العمل المشتركة والمكاتب المنزلية." },
-    intro: { en: "Office furniture for modern offices, collaborative workspaces and home offices.", ar: "أثاث مكتبي للمكاتب الحديثة ومساحات العمل المشتركة والمكاتب المنزلية." },
-    body: [
-      { en: "Our desk and workstation collections come in four colour themes, so a whole workspace can be furnished in one consistent style.", ar: "تتوفر مجموعات المكاتب ومحطات العمل لدينا بأربعة ألوان، ليُؤثَّث مكان العمل بأسلوب واحد متناسق." },
-    ],
-    features: [
-      { en: "Modern office solutions", ar: "حلول المكاتب الحديثة" },
-      { en: "Collaborative workspace solutions", ar: "حلول مساحات العمل المشتركة" },
-      { en: "Home office solutions", ar: "حلول المكاتب المنزلية" },
-      { en: "Four colour-themed collections", ar: "أربع مجموعات بألوان مختلفة" },
-    ],
-    image: "officeWarm",
-    gallery: ["officeWarm", "officeOpen", "glassCorridor"],
   },
   {
     slug: "kitchen-cabinets",
     group: "products",
     brochurePage: 7,
     name: { en: "Kitchen Cabinets", ar: "خزائن المطابخ" },
-    summary: { en: "Manufacture and installation of kitchen cabinets, tailored to each client.", ar: "تصنيع وتركيب خزائن المطابخ حسب احتياجات كل عميل." },
-    intro: { en: "We manufacture and install kitchen cabinets, tailored to each client.", ar: "نصنع خزائن المطابخ ونركّبها حسب احتياجات كل عميل." },
-    body: [
-      { en: "Every kitchen is produced for the client's space and requirements, then installed by our own team.", ar: "يُنتَج كل مطبخ وفق مساحة العميل ومتطلباته، ثم يركّبه فريقنا." },
-    ],
+    summary: {
+      en: "High-quality kitchen cabinets, designed, made and installed to suit your space.",
+      ar: "خزائن مطابخ عالية الجودة، نصممها ونصنعها ونركّبها بما يناسب مساحتك.",
+    },
+    intro: {
+      en: "The kitchen is the heart of every home. We design, manufacture and install high-quality kitchen cabinets, crafted with attention to detail and tailored to your space, style and daily routine.",
+      ar: "المطبخ قلب كل منزل. نصمم خزائن المطابخ عالية الجودة ونصنعها ونركّبها، مع عناية بأدق التفاصيل وبما يتناسب مع مساحتك وذوقك وروتينك اليومي.",
+    },
+    body: [],
     features: [
-      { en: "Manufacture and installation", ar: "التصنيع والتركيب" },
-      { en: "Tailored to each client", ar: "مصمم حسب كل عميل" },
-      { en: "Made to measure", ar: "حسب المقاس" },
+      { en: "Custom layouts to make the most of every space", ar: "تصاميم مخصصة للاستفادة من كل مساحة" },
+      { en: "Wide choice of finishes, colours, handles and worktops", ar: "خيارات واسعة من التشطيبات والألوان والمقابض وأسطح العمل" },
+      { en: "Durable materials and quality hardware", ar: "خامات متينة وإكسسوارات عالية الجودة" },
+      { en: "Supply and installation by our own team", ar: "توريد وتركيب بواسطة فريقنا" },
     ],
     image: "kitchenIsland",
     gallery: ["kitchenIsland", "kitchenGrey", "kitchenWhite"],
   },
   {
-    slug: "reception-tables",
+    slug: "office-furniture",
     group: "products",
-    brochurePage: 7,
-    name: { en: "Reception Tables", ar: "طاولات الاستقبال" },
-    summary: { en: "Six reception table collections for offices and commercial spaces.", ar: "ست مجموعات من طاولات الاستقبال للمكاتب والمساحات التجارية." },
-    intro: { en: "Reception tables in six collections, from modern minimalist to modular designs.", ar: "طاولات استقبال في ست مجموعات، من التصاميم العصرية البسيطة إلى التصاميم المعيارية." },
-    body: [
-      { en: "Choose the collection that suits your reception area, or ask us for a made-to-measure design.", ar: "اختر المجموعة التي تناسب منطقة الاستقبال لديك، أو اطلب منا تصميماً حسب المقاس." },
-    ],
+    brochurePage: 4,
+    name: { en: "Office Furniture", ar: "الأثاث المكتبي" },
+    summary: {
+      en: "Comfortable, durable and professional furniture for offices and home offices.",
+      ar: "أثاث مريح ومتين وبمظهر احترافي للمكاتب والمكاتب المنزلية.",
+    },
+    intro: {
+      en: "Whether you are furnishing a modern office, a collaborative workspace or a home office, we provide furniture that is comfortable, durable and professional in appearance.",
+      ar: "سواء كنت تؤثث مكتباً عصرياً أو مساحة عمل مشتركة أو مكتباً منزلياً، نوفر لك أثاثاً مريحاً ومتيناً بمظهر احترافي.",
+    },
+    body: [],
     features: [
-      { en: "Six collections", ar: "ست مجموعات" },
-      { en: "Made-to-measure options", ar: "خيارات حسب المقاس" },
-      { en: "Supply and installation", ar: "توريد وتركيب" },
+      { en: "Workstations, executive desks and meeting tables", ar: "محطات عمل ومكاتب تنفيذية وطاولات اجتماعات" },
+      { en: "Reception counters and front desks", ar: "منصات ومكاتب الاستقبال" },
+      { en: "Storage units, cabinets and shelving", ar: "وحدات تخزين وخزائن ورفوف" },
+      { en: "Made to measure to suit your layout and brand", ar: "حسب المقاس بما يناسب مخطط مكتبك وهويتك التجارية" },
     ],
-    lists: [{
-      title: { en: "Collections", ar: "المجموعات" },
-      items: [
-        { en: "Modern Minimalist", ar: "عصرية بسيطة" },
-        { en: "Glass-Top", ar: "بسطح زجاجي" },
-        { en: "Wood", ar: "خشبية" },
-        { en: "Space-Saving", ar: "موفّرة للمساحة" },
-        { en: "Tech-Integrated", ar: "مزوّدة بالتقنيات" },
-        { en: "Modular", ar: "معيارية" },
-      ],
-    }],
-    image: "receptionLobby",
-    gallery: ["receptionLobby", "receptionMarble", "officeOpen"],
+    image: "officeWarm",
+    gallery: ["officeWarm", "officeOpen", "glassCorridor"],
   },
   {
-    slug: "window-curtains-and-folds",
+    slug: "glass-partitions",
     group: "products",
-    brochurePage: 14,
-    name: { en: "Window Curtains & Folds", ar: "ستائر النوافذ والطيات" },
-    summary: { en: "Curtains and blinds, supplied and fitted.", ar: "الستائر والستائر الشرائحية، توريد وتركيب." },
-    intro: { en: "We supply and fit curtains and blinds for homes and offices.", ar: "نورّد ونركّب الستائر والستائر الشرائحية للمنازل والمكاتب." },
-    body: [
-      { en: "Window curtains and folds are measured, supplied and fitted by our team.", ar: "يتولى فريقنا أخذ المقاسات وتوريد ستائر النوافذ والطيات وتركيبها." },
-    ],
+    brochurePage: 6,
+    name: { en: "Glass Partitions", ar: "القواطع الزجاجية" },
+    summary: {
+      en: "Custom glass partitions, made in our own facility, for bright, open spaces.",
+      ar: "قواطع زجاجية حسب الطلب، تُصنع في مصنعنا الخاص، لمساحات مشرقة ومفتوحة.",
+    },
+    intro: {
+      en: "All our glass partitions are manufactured in our own facility in the Sultanate of Oman. Our custom glass solutions create bright, open and modern spaces while keeping privacy where you need it.",
+      ar: "تُصنع جميع قواطعنا الزجاجية في مصنعنا الخاص في سلطنة عُمان. تمنحك حلولنا الزجاجية المخصصة مساحات مشرقة ومفتوحة وعصرية، مع الحفاظ على الخصوصية حيث تحتاج إليها.",
+    },
+    body: [],
     features: [
-      { en: "Curtains", ar: "الستائر" },
-      { en: "Blinds", ar: "الستائر الشرائحية" },
-      { en: "Supplied and fitted", ar: "توريد وتركيب" },
+      { en: "Office cabins, meeting rooms and partition walls", ar: "غرف مكتبية وقاعات اجتماعات وجدران فاصلة" },
+      { en: "Frameless and framed systems", ar: "أنظمة بإطارات وبدون إطارات" },
+      { en: "Frosted, tinted and decorative film options", ar: "خيارات الزجاج المصنفر والملوّن والأفلام الزخرفية" },
+      { en: "For offices, commercial premises and homes", ar: "للمكاتب والمنشآت التجارية والمنازل" },
     ],
-    image: "curtainsBeige",
-    gallery: ["curtainsBeige", "curtainsSheer", "livingRoom"],
+    image: "glassPartition",
+    gallery: ["glassPartition", "glassCorridor", "officeWarm"],
+  },
+  {
+    slug: "cnc-cutting",
+    group: "products",
+    brochurePage: 13,
+    name: { en: "CNC Cutting", ar: "القص بتقنية CNC" },
+    summary: {
+      en: "Precise CNC cutting for complex, intricate designs with high accuracy.",
+      ar: "قص دقيق بتقنية CNC للتصاميم المعقدة والمفصّلة بدقة عالية.",
+    },
+    intro: {
+      en: "We offer precise and versatile CNC cutting for a wide range of design and manufacturing needs. Our modern CNC machines handle complex, intricate cuts with high accuracy, and our skilled technicians ensure every piece meets the exact specification.",
+      ar: "نقدم خدمات قص دقيقة ومتنوعة بتقنية CNC لمجموعة واسعة من احتياجات التصميم والتصنيع. تنفذ آلات CNC الحديثة لدينا القطع المعقدة والمفصّلة بدقة عالية، ويحرص فنيونا المهرة على مطابقة كل قطعة للمواصفات المطلوبة تماماً.",
+    },
+    body: [],
+    features: [
+      { en: "Decorative screens, panels and patterns", ar: "حواجز وألواح ونقوش زخرفية" },
+      { en: "Precision-cut components for furniture and joinery", ar: "قطع دقيقة للأثاث وأعمال النجارة" },
+      { en: "Signage, lettering and feature walls", ar: "لافتات وحروف وجدران مميزة" },
+      { en: "Repeatable accuracy for large production runs", ar: "دقة ثابتة في دفعات الإنتاج الكبيرة" },
+    ],
+    image: "woodCarving",
+    gallery: ["woodCarving", "timberSlats", "woodTiles"],
   },
 
   // ---------------- Fit-out & Finishing ----------------
   {
-    slug: "interior-designs",
+    slug: "interior-design-and-turnkey",
     group: "fit-out",
-    name: { en: "Interior Designs", ar: "التصميم الداخلي" },
-    summary: { en: "Interior design as part of our turnkey interiors service.", ar: "التصميم الداخلي ضمن خدمة التشطيبات الداخلية المتكاملة." },
-    intro: { en: "Interior design as part of our turnkey interiors service, from concept to installation.", ar: "التصميم الداخلي ضمن خدمة التشطيبات المتكاملة، من الفكرة حتى التركيب." },
-    body: [
-      { en: "Because our joinery is designed and manufactured in-house, the design, production and installation of an interior can be handled by one team.", ar: "ولأننا نصمم منتجات النجارة ونصنعها في مصنعنا، يمكن لفريق واحد أن يتولى تصميم المساحة وإنتاجها وتركيبها." },
-    ],
+    name: { en: "Interior Design & Turnkey Fit-Out", ar: "التصميم الداخلي والتشطيبات المتكاملة" },
+    summary: {
+      en: "One team for your whole interior, from design concept to final handover.",
+      ar: "فريق واحد لمشروعك الداخلي بالكامل، من فكرة التصميم حتى التسليم النهائي.",
+    },
+    intro: {
+      en: "Leave the whole project to one trusted team. We manage your interior from the first design concept through manufacturing, installation and final handover. Our interior designer and coordinator plans every detail, and our in-house teams carry out the work. You get one point of contact, one schedule and one standard of quality.",
+      ar: "اترك المشروع بأكمله لفريق واحد موثوق. ندير مشروعك الداخلي من فكرة التصميم الأولى مروراً بالتصنيع والتركيب وحتى التسليم النهائي. يخطط مصممنا الداخلي ومنسق المشروع لكل التفاصيل، وتنفذ فرقنا الداخلية الأعمال. ستتعامل مع جهة تواصل واحدة، وجدول زمني واحد، ومعيار جودة واحد.",
+    },
+    body: [],
     features: [
-      { en: "Part of our turnkey interiors service", ar: "جزء من خدمة التشطيبات المتكاملة" },
-      { en: "Designed and manufactured in-house", ar: "تصميم وتصنيع داخلي" },
-      { en: "Residential and commercial spaces", ar: "مساحات سكنية وتجارية" },
+      { en: "Space planning, layouts and 3D concepts", ar: "تخطيط المساحات والمخططات والتصاميم ثلاثية الأبعاد" },
+      { en: "Material, colour and finish selection", ar: "اختيار الخامات والألوان والتشطيبات" },
+      { en: "Full coordination of joinery, ceilings, flooring, glass, electrical and networking", ar: "تنسيق كامل لأعمال النجارة والأسقف والأرضيات والزجاج والكهرباء والشبكات" },
+      { en: "Offices, shops, showrooms, villas and apartments", ar: "المكاتب والمحلات وصالات العرض والفلل والشقق" },
     ],
     image: "loungeInterior",
     gallery: ["loungeInterior", "livingSofa", "modernLiving"],
-    contentPending: true,
   },
   {
-    slug: "gypsum-work",
-    group: "fit-out",
-    brochurePage: 8,
-    name: { en: "Gypsum Work", ar: "أعمال الجبس" },
-    summary: { en: "Gypsum walls, ceilings and decorative features.", ar: "جدران وأسقف وعناصر زخرفية من الجبس." },
-    intro: { en: "Gypsum work for walls, ceilings and decorative features.", ar: "أعمال الجبس للجدران والأسقف والعناصر الزخرفية." },
-    body: [
-      { en: "Our gypsum projects include private villas and malls, Nesto Mabelah, the Opera House for Oman Air, Qurum PDO, SEEB MDO and Nizwa ROP.", ar: "تشمل مشاريعنا في أعمال الجبس فللاً خاصة ومراكز تسوق، ونستو المعبيلة، ودار الأوبرا للطيران العُماني، وPDO القرم، وMDO السيب، وشرطة عُمان السلطانية في نزوى." },
-    ],
-    features: [
-      { en: "Gypsum walls", ar: "جدران جبسية" },
-      { en: "Gypsum ceilings", ar: "أسقف جبسية" },
-      { en: "Decorative features", ar: "عناصر زخرفية" },
-    ],
-    image: "ceilingOrnate",
-    gallery: ["ceilingOrnate", "ceilingCoffered", "receptionLobby"],
-  },
-  {
-    slug: "false-ceiling",
-    group: "fit-out",
-    name: { en: "False Ceiling", ar: "الأسقف المستعارة" },
-    summary: { en: "False ceiling works as part of interior fit-out.", ar: "أعمال الأسقف المستعارة ضمن التشطيبات الداخلية." },
-    intro: { en: "False ceiling works delivered alongside our gypsum work and interior fit-out.", ar: "أعمال الأسقف المستعارة تُنفَّذ مع أعمال الجبس والتشطيبات الداخلية." },
-    body: [
-      { en: "False ceilings are installed by our gypsum and fit-out teams as part of complete interior projects.", ar: "يركّب فريق الجبس والتشطيبات لدينا الأسقف المستعارة ضمن المشاريع الداخلية المتكاملة." },
-    ],
-    features: [
-      { en: "Delivered with gypsum and fit-out works", ar: "تُنفَّذ مع أعمال الجبس والتشطيبات" },
-      { en: "Offices, commercial and residential spaces", ar: "المكاتب والمساحات التجارية والسكنية" },
-    ],
-    image: "ceilingCoffered",
-    gallery: ["ceilingCoffered", "ceilingOrnate", "officeOpen"],
-    contentPending: true,
-  },
-  {
-    slug: "carpentry-work",
+    slug: "carpentry-works",
     group: "fit-out",
     brochurePage: 9,
-    name: { en: "Carpentry Work", ar: "أعمال النجارة" },
-    summary: { en: "Bespoke furniture and woodwork.", ar: "أثاث وأعمال خشبية حسب الطلب." },
-    intro: { en: "Bespoke furniture and woodwork made in our own workshop.", ar: "أثاث وأعمال خشبية حسب الطلب تُصنع في ورشتنا." },
-    body: [
-      { en: "Our carpentry projects include Misfa villas, the Barka Pergola, PDO Oman Faudh, the Al Gurg Office at Wadi Kabir and the Al Ryan Coffee Shop.", ar: "تشمل مشاريع النجارة لدينا فلل المسفاة، ومظلة بركاء، وPDO عُمان فهود، ومكتب الغرير في الوادي الكبير، ومقهى الريان." },
-    ],
+    name: { en: "Carpentry Works", ar: "أعمال النجارة" },
+    summary: {
+      en: "Bespoke furniture and intricate woodwork, made with precision and creativity.",
+      ar: "أثاث حسب الطلب وأعمال خشبية دقيقة، تُنفَّذ بإتقان وإبداع.",
+    },
+    intro: {
+      en: "From bespoke furniture to intricate woodwork, our craftsmen bring precision and creativity to every piece.",
+      ar: "من الأثاث المصنوع حسب الطلب إلى الأعمال الخشبية الدقيقة، يضفي حرفيونا الإتقان والإبداع على كل قطعة.",
+    },
+    body: [],
     features: [
-      { en: "Bespoke furniture", ar: "أثاث حسب الطلب" },
-      { en: "Woodwork", ar: "أعمال خشبية" },
-      { en: "Pergolas", ar: "مظلات خشبية" },
-      { en: "Office and retail joinery", ar: "نجارة المكاتب والمحلات" },
+      { en: "Wardrobes, built-in units and wall panelling", ar: "خزائن ملابس ووحدات مدمجة وتكسيات جدارية" },
+      { en: "TV units, display shelves and decorative features", ar: "وحدات تلفاز ورفوف عرض وعناصر زخرفية" },
+      { en: "Skirting, cladding and custom trims", ar: "وزرات وتكسيات وحواف حسب الطلب" },
+      { en: "Repairs and modifications to existing woodwork", ar: "إصلاح الأعمال الخشبية القائمة وتعديلها" },
     ],
     image: "carpenterBench",
     gallery: ["carpenterBench", "pergola", "workshopSaw"],
   },
   {
-    slug: "cnc-work",
+    slug: "gypsum-and-false-ceilings",
     group: "fit-out",
-    brochurePage: 13,
-    name: { en: "CNC Work", ar: "أعمال CNC" },
-    summary: { en: "Precision CNC cutting for complex designs.", ar: "قص دقيق بتقنية CNC للتصاميم المعقدة." },
-    intro: { en: "Precision CNC cutting for complex designs.", ar: "قص دقيق بتقنية CNC للتصاميم المعقدة." },
-    body: [
-      { en: "We produce CNC-cut screens, wall panels, signs and perforated panels.", ar: "ننتج بتقنية CNC الحواجز الزخرفية وألواح الجدران واللافتات والألواح المثقّبة." },
-    ],
+    brochurePage: 8,
+    name: { en: "Gypsum Work & False Ceilings", ar: "أعمال الجبس والأسقف المستعارة" },
+    summary: {
+      en: "Gypsum walls, false ceilings and decorative features for better interiors.",
+      ar: "جدران جبسية وأسقف مستعارة وعناصر زخرفية لمساحات داخلية أجمل.",
+    },
+    intro: {
+      en: "Improve both the look and the function of your interiors with quality gypsum installations for walls, ceilings and decorative features.",
+      ar: "حسّن مظهر مساحاتك الداخلية ووظيفتها معاً بأعمال جبس عالية الجودة للجدران والأسقف والعناصر الزخرفية.",
+    },
+    body: [],
     features: [
-      { en: "Precision cutting", ar: "قص دقيق" },
-      { en: "Complex designs", ar: "تصاميم معقدة" },
+      { en: "Gypsum false ceilings and bulkheads", ar: "أسقف جبسية مستعارة وحواف سقفية جبسية" },
+      { en: "Gypsum partition walls", ar: "جدران فاصلة من الجبس" },
+      { en: "Cove lighting details and decorative cornices", ar: "تفاصيل الإضاءة المخفية والكرانيش الزخرفية" },
+      { en: "Suspended grid ceilings for offices", ar: "أسقف معلّقة شبكية للمكاتب" },
     ],
-    lists: [{
-      title: { en: "Applications", ar: "الاستخدامات" },
-      items: [
-        { en: "Screens", ar: "حواجز زخرفية" },
-        { en: "Wall panels", ar: "ألواح الجدران" },
-        { en: "Signs", ar: "لافتات" },
-        { en: "Perforated panels", ar: "ألواح مثقّبة" },
-      ],
-    }],
-    image: "woodCarving",
-    gallery: ["woodCarving", "timberSlats", "woodTiles"],
+    image: "ceilingOrnate",
+    gallery: ["ceilingOrnate", "ceilingCoffered", "receptionLobby"],
   },
   {
     slug: "flooring",
     group: "fit-out",
     brochurePage: 14,
     name: { en: "Flooring", ar: "الأرضيات" },
-    summary: { en: "A wide selection of flooring, expertly installed.", ar: "تشكيلة واسعة من الأرضيات بتركيب احترافي." },
-    intro: { en: "A wide selection of flooring, expertly installed.", ar: "تشكيلة واسعة من الأرضيات بتركيب احترافي." },
-    body: [
-      { en: "Flooring is supplied and installed by our team as part of a fit-out or as a stand-alone service.", ar: "يورّد فريقنا الأرضيات ويركّبها ضمن مشاريع التشطيب أو كخدمة مستقلة." },
-    ],
+    summary: {
+      en: "A wide selection of flooring, professionally installed for durability and style.",
+      ar: "تشكيلة واسعة من الأرضيات بتركيب احترافي يجمع المتانة والأناقة.",
+    },
+    intro: {
+      en: "Give your space a lasting finish with our wide selection of flooring, professionally installed for durability and style.",
+      ar: "امنح مساحتك تشطيباً يدوم مع تشكيلتنا الواسعة من الأرضيات، بتركيب احترافي يجمع المتانة والأناقة.",
+    },
+    body: [],
     features: [
-      { en: "Wide selection", ar: "تشكيلة واسعة" },
-      { en: "Expert installation", ar: "تركيب احترافي" },
+      { en: "Vinyl, laminate and wooden flooring", ar: "أرضيات الفينيل واللامينيت والخشب" },
+      { en: "Carpet and carpet tiles", ar: "السجاد وبلاط السجاد" },
+      { en: "Tiling and skirting", ar: "التبليط والوزرات" },
+      { en: "Floor preparation and levelling", ar: "تجهيز الأرضيات وتسويتها" },
     ],
     image: "floorParquet",
     gallery: ["floorParquet", "floorPlanks", "loungeInterior"],
+  },
+  {
+    slug: "curtains-and-blinds",
+    group: "fit-out",
+    brochurePage: 14,
+    name: { en: "Window Curtains & Blinds", ar: "ستائر النوافذ والستائر الشرائحية" },
+    summary: {
+      en: "Elegant, made-to-measure curtains and blinds for homes and offices.",
+      ar: "ستائر أنيقة وستائر شرائحية حسب المقاس للمنازل والمكاتب.",
+    },
+    intro: {
+      en: "Add the perfect finishing touch to your windows with our elegant curtain and blind solutions, made to measure for homes and offices.",
+      ar: "أضف اللمسة الأخيرة المثالية إلى نوافذك مع حلولنا الأنيقة من الستائر والستائر الشرائحية، المصممة حسب المقاس للمنازل والمكاتب.",
+    },
+    body: [],
+    features: [
+      { en: "Curtains and sheers", ar: "ستائر قماشية وستائر شفافة" },
+      { en: "Roller, vertical and Venetian blinds", ar: "ستائر رول وعمودية وفينيسية" },
+      { en: "Blackout and sun-control options", ar: "خيارات التعتيم والحماية من الشمس" },
+      { en: "Measurement and installation included", ar: "أخذ المقاسات والتركيب مشمولان" },
+    ],
+    image: "curtainsBeige",
+    gallery: ["curtainsBeige", "curtainsSheer", "livingRoom"],
   },
 
   // ---------------- Technical & Site Works ----------------
@@ -327,15 +290,20 @@ export const services: Service[] = [
     group: "technical",
     brochurePage: 11,
     name: { en: "Toughened Glass", ar: "الزجاج المقسّى" },
-    summary: { en: "Safety glass installations for various applications.", ar: "تركيب زجاج الأمان لمختلف الاستخدامات." },
-    intro: { en: "Safety glass installations for various applications.", ar: "تركيب زجاج الأمان لمختلف الاستخدامات." },
-    body: [
-      { en: "We install toughened safety glass for a range of interior and building applications.", ar: "نركّب زجاج الأمان المقسّى لمجموعة من الاستخدامات الداخلية وفي المباني." },
-    ],
+    summary: {
+      en: "Safe, sophisticated toughened glass, supplied and installed for many uses.",
+      ar: "زجاج مقسّى آمن وأنيق، نورّده ونركّبه لاستخدامات متعددة.",
+    },
+    intro: {
+      en: "Toughened glass combines safety with a clean, sophisticated look. We supply and install high-quality toughened glass for many uses.",
+      ar: "يجمع الزجاج المقسّى بين الأمان والمظهر الأنيق الراقي. نورّد ونركّب زجاجاً مقسّى عالي الجودة لاستخدامات متعددة.",
+    },
+    body: [],
     features: [
-      { en: "Safety glass", ar: "زجاج أمان" },
-      { en: "Various applications", ar: "استخدامات متعددة" },
-      { en: "Supply and installation", ar: "توريد وتركيب" },
+      { en: "Glass doors and shopfronts", ar: "أبواب زجاجية وواجهات المحلات" },
+      { en: "Shower enclosures and bathroom glass", ar: "كبائن الاستحمام وزجاج الحمّامات" },
+      { en: "Balustrades and railings", ar: "الدرابزينات والحواجز" },
+      { en: "Table tops, shelves and splashbacks", ar: "أسطح الطاولات والرفوف وواقيات الجدران" },
     ],
     image: "glassAtrium",
     gallery: ["glassAtrium", "glassCorridor", "staircase"],
@@ -345,23 +313,21 @@ export const services: Service[] = [
     group: "technical",
     brochurePage: 11,
     name: { en: "Steel & Aluminium Fabrication", ar: "أعمال الحديد والألمنيوم" },
-    summary: { en: "Structural and decorative fabrication: welding, stairs and framing.", ar: "تصنيع إنشائي وزخرفي: لحام وسلالم وهياكل." },
-    intro: { en: "Structural and decorative steel and aluminium fabrication.", ar: "تصنيع إنشائي وزخرفي من الحديد والألمنيوم." },
-    body: [
-      { en: "Our fabrication work includes welding, stairs and framing.", ar: "تشمل أعمال التصنيع لدينا اللحام والسلالم والهياكل." },
-    ],
+    summary: {
+      en: "Steel and aluminium fabrication and ACP cladding, from structural to decorative.",
+      ar: "تصنيع الحديد والألمنيوم وتكسيات ACP، من الأعمال الإنشائية إلى الزخرفية.",
+    },
+    intro: {
+      en: "From structural support to decorative elements, our fabrication services offer strength, durability and design flexibility. We also supply and install aluminium composite panelling (ACP) for internal and external walls.",
+      ar: "من الدعامات الإنشائية إلى العناصر الزخرفية، تجمع خدمات التصنيع لدينا بين القوة والمتانة ومرونة التصميم. كما نورّد ونركّب ألواح الألمنيوم المركّبة (ACP) للجدران الداخلية والخارجية.",
+    },
+    body: [],
     features: [
-      { en: "Structural fabrication", ar: "تصنيع إنشائي" },
-      { en: "Decorative fabrication", ar: "تصنيع زخرفي" },
+      { en: "Aluminium doors, windows and frames", ar: "أبواب ونوافذ وإطارات من الألمنيوم" },
+      { en: "ACP cladding for facades and interiors", ar: "تكسيات ACP للواجهات والمساحات الداخلية" },
+      { en: "Steel structures, staircases and railings", ar: "هياكل وسلالم ودرابزينات من الحديد" },
+      { en: "Gates, grills and decorative metalwork", ar: "بوابات وشبك حماية وأعمال معدنية زخرفية" },
     ],
-    lists: [{
-      title: { en: "Works", ar: "الأعمال" },
-      items: [
-        { en: "Welding", ar: "اللحام" },
-        { en: "Stairs", ar: "السلالم" },
-        { en: "Framing", ar: "الهياكل" },
-      ],
-    }],
     image: "steelFrame",
     gallery: ["steelFrame", "staircase", "siteWorks"],
   },
@@ -370,15 +336,20 @@ export const services: Service[] = [
     group: "technical",
     brochurePage: 12,
     name: { en: "Electrical", ar: "الأعمال الكهربائية" },
-    summary: { en: "Electrical installations, repairs and maintenance.", ar: "التمديدات الكهربائية والإصلاح والصيانة." },
-    intro: { en: "Electrical installations, repairs and maintenance.", ar: "التمديدات الكهربائية والإصلاح والصيانة." },
-    body: [
-      { en: "Electrical works can be delivered on their own or as part of a fit-out project.", ar: "يمكن تنفيذ الأعمال الكهربائية بشكل مستقل أو ضمن مشروع تشطيب." },
-    ],
+    summary: {
+      en: "Electrical installations, repairs and maintenance by experienced electricians.",
+      ar: "تمديدات كهربائية وإصلاح وصيانة على يد كهربائيين ذوي خبرة.",
+    },
+    intro: {
+      en: "Trust our experienced electricians with all your electrical needs, from new installations to repairs and maintenance.",
+      ar: "ثق بكهربائيينا ذوي الخبرة لتلبية جميع احتياجاتك الكهربائية، من التمديدات الجديدة إلى الإصلاح والصيانة.",
+    },
+    body: [],
     features: [
-      { en: "Installations", ar: "التمديدات" },
-      { en: "Repairs", ar: "الإصلاح" },
-      { en: "Maintenance", ar: "الصيانة" },
+      { en: "Wiring, sockets, switches and distribution boards", ar: "التمديدات والمقابس والمفاتيح ولوحات التوزيع" },
+      { en: "Lighting design and installation", ar: "تصميم الإضاءة وتركيبها" },
+      { en: "Fit-out electrical works for offices and shops", ar: "الأعمال الكهربائية لتشطيبات المكاتب والمحلات" },
+      { en: "Fault finding, repairs and maintenance", ar: "تحديد الأعطال والإصلاح والصيانة" },
     ],
     image: "networkCabling",
     gallery: ["networkCabling", "serverRoom", "officeOpen"],
@@ -388,21 +359,21 @@ export const services: Service[] = [
     group: "technical",
     brochurePage: 12,
     name: { en: "Data Networking", ar: "شبكات البيانات" },
-    summary: { en: "Networking for homes and businesses.", ar: "شبكات البيانات للمنازل والشركات." },
-    intro: { en: "Data networking for homes and businesses.", ar: "شبكات البيانات للمنازل والشركات." },
-    body: [
-      { en: "We install access control, CCTV, cabling and server racks.", ar: "نركّب أنظمة التحكم في الدخول وكاميرات المراقبة والكابلات وخزائن الخوادم." },
+    summary: {
+      en: "Complete, secure networking solutions for homes and businesses.",
+      ar: "حلول شبكات متكاملة وآمنة للمنازل والشركات.",
+    },
+    intro: {
+      en: "Stay connected and secure with our complete networking solutions for homes and businesses.",
+      ar: "ابقَ متصلاً وآمناً مع حلولنا المتكاملة للشبكات للمنازل والشركات.",
+    },
+    body: [],
+    features: [
+      { en: "Structured cabling and network points", ar: "الكابلات المنظمة ونقاط الشبكة" },
+      { en: "Network racks and patch panels", ar: "خزائن الشبكات ولوحات التوصيل" },
+      { en: "Wi-Fi coverage for offices and homes", ar: "تغطية Wi-Fi للمكاتب والمنازل" },
+      { en: "Testing, labelling and documentation", ar: "الاختبار والترقيم والتوثيق" },
     ],
-    features: [{ en: "Homes and businesses", ar: "المنازل والشركات" }],
-    lists: [{
-      title: { en: "Systems", ar: "الأنظمة" },
-      items: [
-        { en: "Access control", ar: "التحكم في الدخول" },
-        { en: "CCTV", ar: "كاميرات المراقبة" },
-        { en: "Cabling", ar: "الكابلات" },
-        { en: "Server racks", ar: "خزائن الخوادم" },
-      ],
-    }],
     image: "serverRoom",
     gallery: ["serverRoom", "networkCabling", "officeWarm"],
   },
@@ -410,16 +381,21 @@ export const services: Service[] = [
     slug: "civil-and-maintenance",
     group: "technical",
     brochurePage: 10,
-    name: { en: "Civil & Maintenance", ar: "الأعمال المدنية والصيانة" },
-    summary: { en: "Construction and maintenance with attention to detail.", ar: "أعمال البناء والصيانة مع الاهتمام بالتفاصيل." },
-    intro: { en: "Construction and maintenance work, carried out with attention to detail.", ar: "أعمال البناء والصيانة، تُنفَّذ مع الاهتمام بأدق التفاصيل." },
-    body: [
-      { en: "Our civil teams support fit-out projects on site and carry out ongoing maintenance.", ar: "تدعم فرقنا المدنية مشاريع التشطيب في الموقع وتنفذ أعمال الصيانة المستمرة." },
-    ],
+    name: { en: "Civil & Maintenance Work", ar: "الأعمال المدنية والصيانة" },
+    summary: {
+      en: "Reliable civil works and ongoing maintenance with close attention to detail.",
+      ar: "أعمال مدنية موثوقة وصيانة مستمرة مع اهتمام بأدق التفاصيل.",
+    },
+    intro: {
+      en: "Leave your construction and maintenance concerns to us. We deliver reliable civil works and ongoing maintenance with close attention to detail.",
+      ar: "اترك لنا هموم البناء والصيانة. ننفذ أعمالاً مدنية موثوقة وصيانة مستمرة مع اهتمام بأدق التفاصيل.",
+    },
+    body: [],
     features: [
-      { en: "Construction", ar: "البناء" },
-      { en: "Maintenance", ar: "الصيانة" },
-      { en: "Attention to detail", ar: "الاهتمام بالتفاصيل" },
+      { en: "Block work, plastering and painting", ar: "أعمال البلوك واللياسة والدهان" },
+      { en: "Renovation and refurbishment", ar: "التجديد وإعادة التأهيل" },
+      { en: "Waterproofing and tiling repairs", ar: "العزل المائي وإصلاح البلاط" },
+      { en: "Planned and on-call maintenance", ar: "صيانة مجدولة وصيانة عند الطلب" },
     ],
     image: "siteWorks",
     gallery: ["siteWorks", "steelFrame", "workshopSaw"],

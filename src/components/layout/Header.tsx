@@ -16,7 +16,7 @@ type Props = {
   locale: Locale;
   t: Pick<Dictionary, "nav" | "langSwitch" | "top" | "common">;
   groups: NavGroup[];
-  contact: { phoneDisplay: string; phoneHref: string; whatsappHref: string; hours: string };
+  contact: { phoneDisplay: string; phoneHref: string; whatsappHref: string; email: string };
 };
 
 /** Same page in the other language: /en/services/x -> /ar/services/x */
@@ -42,7 +42,6 @@ export function Header({ locale, t, groups, contact }: Props) {
     { path: "/", href: href(locale), label: t.nav.home, exact: true },
     { path: "/about", href: href(locale, "/about"), label: t.nav.about },
     { path: "/services", href: href(locale, "/services"), label: t.nav.services, isServices: true },
-    { path: "/projects", href: href(locale, "/projects"), label: t.nav.projects },
     { path: "/contact", href: href(locale, "/contact"), label: t.nav.contact },
   ];
   // The full menu is always shown, even while pages are switched off in src/lib/launch.ts.
@@ -102,7 +101,7 @@ export function Header({ locale, t, groups, contact }: Props) {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 sm:px-8 lg:px-12">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5"><Icon name="pin" className="size-4" />{t.top.location}</span>
-            <span className="flex items-center gap-1.5"><Icon name="clock" className="size-4" />{contact.hours}</span>
+            <a href={`mailto:${contact.email}`} className="flex items-center gap-1.5 hover:text-white"><Icon name="mail" className="size-4" />{contact.email}</a>
           </div>
           <div className="flex items-center gap-6">
             <a href={contact.phoneHref} className="flex items-center gap-1.5 hover:text-white" dir="ltr">
@@ -118,7 +117,7 @@ export function Header({ locale, t, groups, contact }: Props) {
       {/* Main bar */}
       <div className="border-b border-line">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-          <Logo locale={locale} />
+          <Logo locale={locale} priority />
 
           <nav aria-label={t.nav.main} className={links.length ? "hidden lg:block" : "hidden"}>
             <ul className="flex items-center gap-1">

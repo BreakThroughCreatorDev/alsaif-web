@@ -9,7 +9,7 @@
  *
  * Set it to false to open every page again; nothing else needs to change.
  */
-export const homeOnly = true;
+export const homeOnly = false;
 
 /** `path` is the page path without the language prefix, e.g. "/", "/services/flooring", "/contact?service=x". */
 export function isPageEnabled(path: string) {

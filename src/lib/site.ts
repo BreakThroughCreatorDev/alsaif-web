@@ -3,10 +3,9 @@ import type { L } from "@/i18n/config";
 /**
  * Company-wide settings and contact details.
  *
- * Contact details are NOT in the company profile: the requirements document
- * lists "address, phones, WhatsApp number, email, working hours, map pin" as
- * content still to collect from Al Saif. Every value marked PLACEHOLDER must
- * be replaced before launch (or set through the environment variables below).
+ * Contact details are from the client's "Website Content" document (Nov 2026).
+ * The WhatsApp number is not in that document: it defaults to the manager's
+ * mobile until Al Saif confirms which number should receive WhatsApp messages.
  */
 export const site = {
   name: { en: "Al Saif", ar: "السيف" } satisfies L,
@@ -15,14 +14,21 @@ export const site = {
   country: { en: "Sultanate of Oman", ar: "سلطنة عُمان" } satisfies L,
 
   contact: {
-    phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY ?? "+968 0000 0000", // PLACEHOLDER
-    phoneE164: process.env.NEXT_PUBLIC_PHONE_E164 ?? "+96800000000", // PLACEHOLDER
-    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "96800000000", // PLACEHOLDER, digits only
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@alsaif.example", // PLACEHOLDER
-    address: { en: "Sultanate of Oman", ar: "سلطنة عُمان" } satisfies L, // PLACEHOLDER: full address
-    hours: { en: "Sunday – Thursday", ar: "الأحد – الخميس" } satisfies L, // PLACEHOLDER: add times
-    /** Google Maps embed URL. The map block shows a placeholder while this is empty. */
-    mapEmbedUrl: process.env.NEXT_PUBLIC_MAP_EMBED_URL ?? "",
+    phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY ?? "+968 24 507003",
+    phoneE164: process.env.NEXT_PUBLIC_PHONE_E164 ?? "+96824507003",
+    faxDisplay: "+968 24 507003",
+    /** Digits only. To confirm with Al Saif (currently the manager's mobile). */
+    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "96899389032",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@alsaifinteriors.com",
+    altEmail: "saifsultantrading@gmail.com",
+    address: { en: "Al Saif 3999B, Way No. 5251, Ghala Industrial Area, Muscat, Sultanate of Oman", ar: "السيف 3999B، طريق رقم 5251، منطقة غلا الصناعية، مسقط، سلطنة عُمان" } satisfies L,
+    poBox: { en: "P.O. Box 1002, Postal Code 131", ar: "ص.ب 1002، الرمز البريدي 131" } satisfies L,
+    keyContacts: [
+      { name: "Kajal Dey", role: { en: "Manager", ar: "المدير" } satisfies L, mobileDisplay: "+968 9938 9032", mobileE164: "+96899389032" },
+      { name: "Rohit M. Shanmughan", role: { en: "Interior Designer & Coordinator", ar: "مصمم داخلي ومنسق مشاريع" } satisfies L, mobileDisplay: "+968 9330 7686", mobileE164: "+96893307686" },
+    ],
+    /** Google Maps embed, pinned to Ghala Industrial Area, Muscat. */
+    mapEmbedUrl: process.env.NEXT_PUBLIC_MAP_EMBED_URL ?? "https://www.google.com/maps?q=Ghala+Industrial+Area,+Muscat,+Oman&output=embed",
   },
 
   /**
@@ -46,9 +52,9 @@ export type IconName =
 
 /** Key facts, from the company profile (brochure pages 2–3). */
 export const companyFacts: { title: L; text: L; icon: IconName }[] = [
-  { title: { en: "17 Services", ar: "١٧ خدمة" }, text: { en: "Products, fit-out & site works", ar: "منتجات وتشطيبات وأعمال ميدانية" }, icon: "layers" },
+  { title: { en: "15 Services", ar: "١٥ خدمة" }, text: { en: "Products, fit-out & site works", ar: "منتجات وتشطيبات وأعمال ميدانية" }, icon: "layers" },
   { title: { en: "In-house", ar: "إنتاج داخلي" }, text: { en: "Production facility", ar: "مصنعنا الخاص" }, icon: "factory" },
-  { title: { en: "Made in Oman", ar: "صُنع في عُمان" }, text: { en: "Wooden doors & glass partitions", ar: "الأبواب الخشبية والقواطع الزجاجية" }, icon: "badge" },
+  { title: { en: "Fire-rated", ar: "مقاومة للحريق" }, text: { en: "Wooden doors with certificate", ar: "أبواب خشبية مع شهادة" }, icon: "shield" },
   { title: { en: "On-time", ar: "في الموعد" }, text: { en: "Delivery on major projects", ar: "تسليم المشاريع الكبرى" }, icon: "clock" },
 ];
 
@@ -72,9 +78,9 @@ export const strengths: { title: L; text: L; icon: IconName }[] = [
     icon: "shield",
   },
   {
-    title: { en: "Made in Oman", ar: "صُنع في عُمان" },
-    text: { en: "Wooden doors and glass partitions manufactured locally in the Sultanate.", ar: "أبواب خشبية وقواطع زجاجية تُصنع محلياً في السلطنة." },
-    icon: "badge",
+    title: { en: "Wood & aluminium works", ar: "أعمال الخشب والألمنيوم" },
+    text: { en: "Wood works and aluminium composite paneling.", ar: "أعمال خشبية وتكسية الألمنيوم المركّب." },
+    icon: "tools",
   },
   {
     title: { en: "Skilled technicians", ar: "فنيون مهرة" },

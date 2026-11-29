@@ -49,7 +49,7 @@ export async function OurServices({ locale, t, as: Tag = "h2" }: { locale: Local
                 <h3 className="text-xl font-bold tracking-wider text-leaf-dark uppercase sm:text-2xl">{undertakeHeading[l]}</h3>
                 <ul className="mt-5 space-y-3">
                   {undertakeList.map((s) => (
-                    <li key={s.slug}>
+                    <li key={s.label.en}>
                       <Link href={href(locale, `/services/${s.slug}`)} className="group inline-flex items-center gap-3.5 text-lg text-ink transition-colors hover:text-brand sm:text-[1.2rem]">
                         <span className="size-3.5 shrink-0 border-[2.5px] border-leaf transition-colors group-hover:bg-leaf" aria-hidden="true" />
                         <span className="group-hover:underline group-hover:decoration-leaf group-hover:underline-offset-4">{s.label[l]}</span>

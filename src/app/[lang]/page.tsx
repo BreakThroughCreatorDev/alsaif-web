@@ -3,8 +3,6 @@ import { href } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/params";
 import { getPhotoFn } from "@/lib/images";
-import { projects } from "@/lib/projects";
-import { getService } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 import { isPageEnabled } from "@/lib/launch";
 import { capabilities, companyFacts, whatsappLink } from "@/lib/site";
@@ -36,7 +34,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const rtl = locale === "ar";
 
   const slideImages = ["livingRoom", "woodenDoor", "glassPartition"] as const;
-  const slideLinks = ["/services", "/services/wooden-doors", "/services/glass-partition"];
+  const slideLinks = ["/services", "/services/wooden-doors", "/services/glass-partitions"];
   const slides = t.home.slides.map((s, i) => ({
     eyebrow: s.eyebrow,
     title: s.title,
@@ -45,15 +43,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     secondary: isPageEnabled(slideLinks[i]) ? { href: href(locale, slideLinks[i]), label: s.secondary } : undefined,
   }));
 
-  const featured = projects
-    .filter((p) => p.featured)
-    .map((p) => ({
-      slug: p.slug,
-      name: p.name[locale],
-      service: getService(p.serviceSlug)!.name[locale],
-      href: isPageEnabled("/projects") ? href(locale, "/projects") : undefined,
-      image: photo(p.image, locale),
-    }));
+  // Workshop photos from the company profile (public/images/facilities/workshop-1..8.jpg).
+  const facilities = t.home.facilities.map((caption, i) => ({
+    slug: `workshop-${i + 1}`,
+    name: caption,
+    image: { src: `/images/facilities/workshop-${i + 1}.jpg`, alt: caption },
+  }));
 
   const about1 = photo("carpenterBench", locale);
   const about2 = photo("timberSlats", locale);
@@ -97,13 +92,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <div className="absolute end-0 bottom-0 h-[52%] w-[46%] overflow-hidden rounded-3xl border-8 border-white shadow-[0_24px_50px_rgba(0,0,0,0.16)]">
               <Image src={about2.src} alt={about2.alt} fill sizes="(min-width:1024px) 250px, 46vw" className="object-cover" />
             </div>
-            <div className="absolute end-1 top-8 flex max-w-[230px] items-center gap-3 rounded-2xl bg-white p-3 pe-4 text-[13px] leading-snug text-muted shadow-[0_16px_36px_rgba(0,0,0,0.12)]">
-              <MadeInOmanBadge className="size-14 shrink-0" label={t.common.madeInOman} />
-              <span>
-                <b className="block text-base text-ink">{t.common.madeInOman}</b>
-                {companyFacts[2].text[locale]}
-              </span>
-            </div>
           </div>
 
           <div>
@@ -141,19 +129,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* Our Services: bento grid of photo cards, one block per service group */}
       <ServicesBento locale={locale} t={t} />
 
-      <MadeInOman locale={locale} t={t} />
+      <MadeInOman locale={locale} t={t} variant="recent" />
 
-      {/* Featured projects */}
+      {/* Our Facilities: workshop machinery and equipment */}
       <section className="py-20 md:py-24">
         <Container>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <SectionTitle locale={locale} kicker={t.home.projectsKicker} primary={t.titles.projects.primary} />
-            <PageLink locale={locale} path="/projects" hideWhenDisabled className="inline-flex items-center gap-1.5 font-bold text-brand hover:underline">
-              {t.common.viewAllProjects} <Icon name="arrow" className="size-4" flip />
-            </PageLink>
-          </div>
+          <SectionTitle locale={locale} kicker={t.home.facilitiesKicker} primary={t.titles.facilities.primary} />
           <div className="mt-6">
-            <ProjectsCarousel items={featured} labels={{ previous: t.common.previous, next: t.common.next }} rtl={rtl} />
+            <ProjectsCarousel items={facilities} labels={{ previous: t.common.previous, next: t.common.next }} rtl={rtl} />
           </div>
         </Container>
       </section>

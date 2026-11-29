@@ -25,7 +25,6 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
 
       <Container className="py-12 md:py-16">
         <p className="max-w-3xl text-2xl leading-snug font-semibold">{t.servicesPage.heroTitle}</p>
-        <p className="mt-3 max-w-3xl text-[17px] leading-relaxed text-muted">{t.home.servicesText}</p>
 
         {/* Jump links to the three groups */}
         <nav aria-label={t.nav.services} className="mt-8 flex flex-wrap gap-2.5">
@@ -55,7 +54,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
         </section>
       ))}
 
-      <CtaBand locale={locale} t={t} />
+      <CtaBand locale={locale} t={t} title={t.servicesPage.ctaTitle} text={t.servicesPage.ctaText} buttonLabel={t.servicesPage.ctaButton} />
     </>
   );
 }

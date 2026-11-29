@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { href, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/params";
 import { getPhotoFn } from "@/lib/images";
-import { clientTypes, projectsForService } from "@/lib/projects";
+import { projectCategories, projectPhoto, projectsForService } from "@/lib/projects";
 import { getService, serviceGroups, services, servicesInGroup } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
@@ -16,8 +17,8 @@ import { ServiceRow } from "@/components/services/ServiceCard";
 import { ServiceGallery } from "@/components/services/ServiceGallery";
 import { buttonClass } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
+import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { Icon } from "@/components/ui/Icon";
-import { MadeInOmanBadge } from "@/components/ui/MadeInOmanBadge";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
 type Props = PageProps<"/[lang]/services/[slug]">;
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: Props) {
   );
 }
 
-export default async function ServicePage({ params }: Props) {
+async function ServiceContent({ params }: { params: Props["params"] }) {
   const { locale, service } = await load(params);
   const t = getDictionary(locale);
   const photo = await getPhotoFn();
@@ -62,20 +63,19 @@ export default async function ServicePage({ params }: Props) {
       <PageHero
         locale={locale}
         title={service.name[locale]}
-        text={service.intro[locale]}
+        text={service.summary[locale]}
         image={photo(service.image, locale)}
         crumbs={[{ label: t.nav.services, path: "/services" }, { label: group.name[locale] }, { label: service.name[locale] }]}
         homeLabel={t.nav.home}
-        aside={service.madeInOman ? <MadeInOmanBadge className="size-32 shrink-0" label={t.common.madeInOman} /> : undefined}
       />
 
       <Container className="grid gap-12 py-16 md:py-20 lg:grid-cols-[1fr_380px]">
         <div>
           <SectionTitle locale={locale} primary={t.service.overview} />
+          <p className="mt-5 text-[17px] leading-relaxed text-muted">{service.intro[locale]}</p>
           {service.body.map((p) => (
             <p key={p.en} className="mt-5 text-[17px] leading-relaxed text-muted">{p[locale]}</p>
           ))}
-          {service.contentPending && <p className="mt-5 rounded-xl bg-pale px-4 py-3 text-sm text-muted">{t.service.pendingNote}</p>}
 
           {/* Photo gallery in rounded cards, straight after the intro (service page template) */}
           <h2 className="mt-12 mb-6 text-2xl font-bold">{t.service.gallery}</h2>
@@ -137,15 +137,6 @@ export default async function ServicePage({ params }: Props) {
                 <Icon name="phone" /> {site.contact.phoneDisplay}
               </a>
             </div>
-            {service.madeInOman && (
-              <div className="mt-5 flex items-center gap-3 rounded-2xl bg-pale p-3">
-                <MadeInOmanBadge className="size-14 shrink-0" label={t.common.madeInOman} />
-                <p className="text-sm text-muted">
-                  <b className="block text-ink">{t.common.madeInOman}</b>
-                  {t.service.madeText}
-                </p>
-              </div>
-            )}
           </div>
         </aside>
       </Container>
@@ -162,16 +153,18 @@ export default async function ServicePage({ params }: Props) {
             </div>
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.slice(0, 6).map((p) => {
-                const img = photo(p.image, locale);
+                const img = { src: projectPhoto(p.slug, 1), alt: p.name[locale] };
                 return (
                   <li key={p.slug}>
-                    <div className="rounded-[24px] bg-frame p-2.5">
-                      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                        <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+                    <Link href={href(locale, `/projects/${p.slug}`)} className="group block">
+                      <div className="rounded-[24px] bg-frame p-2.5">
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                          <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </div>
                       </div>
-                    </div>
-                    <p className="mt-3 text-lg font-bold">{p.name[locale]}</p>
-                    <p className="text-sm text-muted">{clientTypes.find((c) => c.id === p.clientType)!.label[locale]}</p>
+                      <p className="mt-3 text-lg font-bold group-hover:text-brand">{p.name[locale]}</p>
+                      <p className="text-sm text-muted">{p.location[locale]} · {projectCategories.find((c) => c.id === p.category)!.label[locale]}</p>
+                    </Link>
                   </li>
                 );
               })}
@@ -209,5 +202,18 @@ export default async function ServicePage({ params }: Props) {
         }}
       />
     </>
+  );
+}
+
+/**
+ * The page reads its URL (the slug) inside Suspense, so links can show the
+ * placeholder instantly while the content streams in. Every slug is still
+ * prerendered by generateStaticParams, so direct visits get the full HTML.
+ */
+export default function ServicePage({ params }: Props) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <ServiceContent params={params} />
+    </Suspense>
   );
 }
