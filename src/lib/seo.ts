@@ -38,6 +38,8 @@ export function organizationJsonLd(locale: Locale) {
     email: site.contact.email,
     address: { "@type": "PostalAddress", addressCountry: "OM" },
     areaServed: { "@type": "Country", name: "Oman" },
+    currenciesAccepted: "OMR",
+    geo: { "@type": "GeoCoordinates", latitude: 23.5728853, longitude: 58.3670599 },
     description: getDictionary(locale).meta.defaultDescription,
   };
 }

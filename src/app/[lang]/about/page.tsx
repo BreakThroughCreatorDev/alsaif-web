@@ -53,8 +53,8 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
                 <BrochureLink t={t.common} className="mt-8" />
               </div>
               <div className="rounded-[28px] bg-frame p-3">
-                <div className="relative aspect-[4/3.2] overflow-hidden rounded-[20px]">
-                  <Image src={workshop(6, captions[5]).src} alt={captions[5]} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+                <div className="relative aspect-[827/597] overflow-hidden rounded-[20px]">
+                  <Image src="/images/about-entrance.jpg" alt={a.whoImageAlt} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
                 </div>
               </div>
             </div>

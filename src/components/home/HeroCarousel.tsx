@@ -11,6 +11,8 @@ export type HeroSlide = {
   title: string;
   text: string;
   image: { src: string; alt: string };
+  /** Main button; falls back to the shared quote button. */
+  primary?: { href: string; label: string };
   secondary?: { href: string; label: string };
 };
 
@@ -75,7 +77,11 @@ export function HeroCarousel({ slides, quote, labels, rtl, badge }: Props) {
               )}
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#d9e7e1] sm:text-lg">{s.text}</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                {quote.external ? (
+                {s.primary ? (
+                  <Link href={s.primary.href} className={buttonClass("leaf")}>
+                    {s.primary.label} <Icon name="arrow" className="size-4" flip />
+                  </Link>
+                ) : quote.external ? (
                   <a href={quote.href} target="_blank" rel="noopener noreferrer" className={buttonClass("leaf")}>
                     {quote.label} <Icon name="arrow" className="size-4" flip />
                   </a>

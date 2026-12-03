@@ -106,6 +106,16 @@ async function ServiceContent({ params }: { params: Props["params"] }) {
             </div>
           ))}
 
+          {service.drawing && (
+            <figure className="mt-10">
+              <h2 className="text-xl font-bold">{service.drawing.title[locale]}</h2>
+              <div className="mt-4 overflow-hidden rounded-[22px] border-[1.5px] border-line bg-white p-3 sm:p-5">
+                <Image src={service.drawing.src} alt={service.drawing.alt[locale]} width={service.drawing.width} height={service.drawing.height} sizes="(min-width:1024px) 760px, 100vw" className="h-auto w-full" />
+              </div>
+              <figcaption className="mt-3 text-sm text-muted">{service.drawing.alt[locale]}</figcaption>
+            </figure>
+          )}
+
           {service.fireResistance && (
             <div className="mt-10 flex gap-5 rounded-[22px] bg-brand p-6 text-white sm:p-7">
               <span className="grid size-14 shrink-0 place-items-center rounded-full bg-white/10 text-leaf">

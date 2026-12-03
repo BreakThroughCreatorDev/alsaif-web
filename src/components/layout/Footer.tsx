@@ -70,7 +70,10 @@ export async function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
           <p>© {year} {site.legalName[locale]}. {t.footer.rights}</p>
           <p className="flex gap-5">
             <PageLink locale={locale} path="/privacy" hideWhenDisabled className="hover:text-white">{t.footer.privacy}</PageLink>
-            <span>{site.country[locale]}</span>
+            <span>
+              {t.footer.credit}{" "}
+              <a href="https://breakthroughcreators.com/" target="_blank" rel="noopener" dir="ltr" className="font-bold tracking-wide text-white hover:text-leaf">BREAKTHROUGH</a>
+            </span>
           </p>
         </div>
       </div>

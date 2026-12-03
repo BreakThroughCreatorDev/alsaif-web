@@ -100,7 +100,6 @@ export function Header({ locale, t, groups, contact }: Props) {
       <div className="hidden bg-brand-deep text-[13.5px] text-[#b9d2c8] md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 sm:px-8 lg:px-12">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5"><Icon name="pin" className="size-4" />{t.top.location}</span>
             <a href={`mailto:${contact.email}`} className="flex items-center gap-1.5 hover:text-white"><Icon name="mail" className="size-4" />{contact.email}</a>
           </div>
           <div className="flex items-center gap-6">

@@ -29,6 +29,8 @@ export type Service = {
   fireResistance?: boolean;
   image: PhotoKey;
   gallery: PhotoKey[];
+  /** Technical drawing shown in full (not cropped) below the features. */
+  drawing?: { src: string; width: number; height: number; title: L; alt: L };
 };
 
 export const serviceGroups: { id: ServiceGroup; name: L; text: L }[] = [
@@ -73,7 +75,7 @@ export const services: Service[] = [
     ],
     fireResistance: true,
     image: "woodenDoor",
-    gallery: ["woodenDoor", "woodCarving", "carpenterBench"],
+    gallery: ["woodenDoor", "doorCollection", "doorPanels", "doorMosaic", "fireDoor", "fireDoorDouble"],
   },
   {
     slug: "kitchen-cabinets",
@@ -95,8 +97,8 @@ export const services: Service[] = [
       { en: "Durable materials and quality hardware", ar: "خامات متينة وإكسسوارات عالية الجودة" },
       { en: "Supply and installation by our own team", ar: "توريد وتركيب بواسطة فريقنا" },
     ],
-    image: "kitchenIsland",
-    gallery: ["kitchenIsland", "kitchenGrey", "kitchenWhite"],
+    image: "kitchen1",
+    gallery: ["kitchen1", "kitchen2", "kitchen3", "kitchen4", "kitchen5", "kitchen6"],
   },
   {
     slug: "office-furniture",
@@ -118,8 +120,8 @@ export const services: Service[] = [
       { en: "Storage units, cabinets and shelving", ar: "وحدات تخزين وخزائن ورفوف" },
       { en: "Made to measure to suit your layout and brand", ar: "حسب المقاس بما يناسب مخطط مكتبك وهويتك التجارية" },
     ],
-    image: "officeWarm",
-    gallery: ["officeWarm", "officeOpen", "glassCorridor"],
+    image: "office1",
+    gallery: ["office1", "office2", "office3", "office4", "office5", "office6"],
   },
   {
     slug: "glass-partitions",
@@ -141,8 +143,18 @@ export const services: Service[] = [
       { en: "Frosted, tinted and decorative film options", ar: "خيارات الزجاج المصنفر والملوّن والأفلام الزخرفية" },
       { en: "For offices, commercial premises and homes", ar: "للمكاتب والمنشآت التجارية والمنازل" },
     ],
-    image: "glassPartition",
-    gallery: ["glassPartition", "glassCorridor", "officeWarm"],
+    image: "glass1",
+    gallery: ["glass1", "glass2", "glass3", "glass4", "glass5", "glass6"],
+    drawing: {
+      src: "/images/glass/glass-partition-profiles.jpg",
+      width: 2046,
+      height: 941,
+      title: { en: "Our glass partition system", ar: "نظام القواطع الزجاجية لدينا" },
+      alt: {
+        en: "Al Saif glass partition profiles: double glass frames, glass door frames and invisible frames under ceiling and floor, for 10 mm or 12 mm glass",
+        ar: "مقاطع القواطع الزجاجية من السيف: إطارات زجاج مزدوج، وإطارات أبواب زجاجية، وإطارات مخفية تحت السقف والأرضية، لزجاج بسماكة 10 أو 12 ملم",
+      },
+    },
   },
   {
     slug: "cnc-cutting",
@@ -211,8 +223,8 @@ export const services: Service[] = [
       { en: "Skirting, cladding and custom trims", ar: "وزرات وتكسيات وحواف حسب الطلب" },
       { en: "Repairs and modifications to existing woodwork", ar: "إصلاح الأعمال الخشبية القائمة وتعديلها" },
     ],
-    image: "carpenterBench",
-    gallery: ["carpenterBench", "pergola", "workshopSaw"],
+    image: "carpentry1",
+    gallery: ["carpentry1", "carpentry2", "carpentry3"],
   },
   {
     slug: "gypsum-and-false-ceilings",
@@ -234,8 +246,8 @@ export const services: Service[] = [
       { en: "Cove lighting details and decorative cornices", ar: "تفاصيل الإضاءة المخفية والكرانيش الزخرفية" },
       { en: "Suspended grid ceilings for offices", ar: "أسقف معلّقة شبكية للمكاتب" },
     ],
-    image: "ceilingOrnate",
-    gallery: ["ceilingOrnate", "ceilingCoffered", "receptionLobby"],
+    image: "gypsumAuditorium",
+    gallery: ["gypsumAuditorium", "gypsumOffice", "gypsumReception"],
   },
   {
     slug: "flooring",

@@ -5,7 +5,7 @@ import { resolveLocale } from "@/i18n/params";
 import { getPhotoFn } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 import { isPageEnabled } from "@/lib/launch";
-import { capabilities, companyFacts, whatsappLink } from "@/lib/site";
+import { capabilities, whatsappLink } from "@/lib/site";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { ServicesBento } from "@/components/home/ServicesBento";
 import { ProjectsCarousel } from "@/components/home/ProjectsCarousel";
@@ -33,15 +33,22 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const photo = await getPhotoFn();
   const rtl = locale === "ar";
 
-  const slideImages = ["livingRoom", "woodenDoor", "glassPartition"] as const;
-  const slideLinks = ["/services", "/services/wooden-doors", "/services/glass-partitions"];
+  // Hero banners from the client's content document: Joinery, Glass & Aluminium, Turnkey Interiors.
+  const slideImages = ["woodenDoor", "gypsumOffice", "gypsumAuditorium"] as const;
+  const slideLinks: [string, string][] = [
+    ["/projects", "/contact#enquiry"], // View Joinery Projects · Request a Quote
+    ["/services/glass-partitions", "/contact#enquiry"], // Explore Glass & Aluminium · Request a Quote
+    ["/contact#enquiry", "/contact"], // Start Your Project · Talk to Our Team
+  ];
   const slides = t.home.slides.map((s, i) => ({
     eyebrow: s.eyebrow,
     title: s.title,
     text: s.text,
     image: photo(slideImages[i], locale),
-    secondary: isPageEnabled(slideLinks[i]) ? { href: href(locale, slideLinks[i]), label: s.secondary } : undefined,
+    primary: { href: href(locale, slideLinks[i][0]), label: s.primary },
+    secondary: { href: href(locale, slideLinks[i][1]), label: s.secondary },
   }));
+  const highlightIcons = ["layers", "factory", "shield", "clock"] as const;
 
   // Workshop photos from the company profile (public/images/facilities/workshop-1..8.jpg).
   const facilities = t.home.facilities.map((caption, i) => ({
@@ -63,17 +70,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         badge={<MadeInOmanBadge className="size-28" label={t.common.madeInOman} />}
       />
 
-      {/* Key facts */}
+      {/* Four highlights (client content document) */}
       <Container className="relative z-10 -mt-px md:-mt-14">
         <ul className="grid grid-cols-2 overflow-hidden rounded-b-[20px] bg-white shadow-[0_24px_50px_rgba(7,68,58,0.13)] md:rounded-[20px] lg:grid-cols-4">
-          {companyFacts.map((f, i) => (
-            <li key={f.title.en} className={`flex flex-col items-start gap-3 p-5 sm:flex-row sm:items-center sm:gap-3.5 sm:p-6 ${i % 2 === 0 ? "border-e border-line" : ""} ${i < 2 ? "border-b border-line lg:border-b-0" : ""} ${i === 1 ? "lg:border-e" : ""}`}>
+          {t.home.highlights.map((f, i) => (
+            <li key={f.title} className={`flex flex-col items-start gap-3 p-5 sm:flex-row sm:items-center sm:gap-3.5 sm:p-6 ${i % 2 === 0 ? "border-e border-line" : ""} ${i < 2 ? "border-b border-line lg:border-b-0" : ""} ${i === 1 ? "lg:border-e" : ""}`}>
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-pale text-brand">
-                <Icon name={f.icon} className="size-6" />
+                <Icon name={highlightIcons[i]} className="size-6" />
               </span>
               <span>
-                <span className="block text-lg font-bold text-brand sm:text-xl">{f.title[locale]}</span>
-                <span className="block text-sm text-muted">{f.text[locale]}</span>
+                <span className="block text-lg font-bold text-brand sm:text-xl">{f.title}</span>
+                <span className="block text-sm text-muted">{f.text}</span>
               </span>
             </li>
           ))}
@@ -126,6 +133,18 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </Container>
       </section>
 
+      {/* Welcome to Al Saif */}
+      <section className="relative overflow-hidden bg-brand-deep py-20 text-white md:py-24">
+        <DotWave width={700} height={520} opacity={0.22} className="inset-y-0 end-0 h-full w-1/2" />
+        <Container className="relative">
+          <div className="max-w-3xl">
+            <SectionTitle locale={locale} tone="dark" primary={t.home.welcomeTitle} />
+            <p className="mt-7 text-2xl leading-snug font-semibold">{t.home.welcomeLead}</p>
+            <p className="mt-4 text-[17px] leading-relaxed text-[#cfe0d8]">{t.home.welcomeText}</p>
+          </div>
+        </Container>
+      </section>
+
       {/* Our Services: bento grid of photo cards, one block per service group */}
       <ServicesBento locale={locale} t={t} />
 
@@ -142,7 +161,29 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       </section>
 
       <Strengths locale={locale} t={t} />
-      <CtaBand locale={locale} t={t} />
+
+      {/* Our process: five steps */}
+      <section className="py-20 md:py-24">
+        <Container>
+          <SectionTitle locale={locale} kicker={t.home.processKicker} primary={t.home.processTitle} />
+          <ol className="relative mt-12 grid gap-8 md:grid-cols-5 md:gap-5">
+            <span className="absolute inset-x-[10%] top-7 hidden h-0.5 bg-line md:block" aria-hidden="true" />
+            {t.home.process.map((p, i) => (
+              <li key={p.title} className="relative flex gap-4 md:flex-col md:items-center md:gap-0 md:text-center">
+                <span className="relative z-10 grid size-14 shrink-0 place-items-center rounded-full bg-brand text-xl font-extrabold text-leaf ring-8 ring-white">
+                  {i + 1}
+                </span>
+                <span>
+                  <span className="block text-lg font-bold md:mt-5">{p.title}</span>
+                  <span className="mt-1.5 block text-[15px] leading-relaxed text-muted">{p.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <CtaBand locale={locale} t={t} quotePath="/contact#enquiry" buttonLabel={t.home.ctaEnquiry} callLabel={t.home.ctaCall} />
     </>
   );
 }

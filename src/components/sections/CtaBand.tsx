@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { isPageEnabled } from "@/lib/launch";
-import { whatsappLink } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 import { PageLink } from "@/components/ui/PageLink";
 import { buttonClass } from "@/components/ui/ButtonLink";
 import { DotWave } from "@/components/ui/DotWave";
@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Container } from "@/components/ui/Container";
 
 /** Quote call-to-action band (appears on every page, per the requirements). */
-export function CtaBand({ locale, t, title, text, buttonLabel, quotePath = "/contact" }: { locale: Locale; t: Dictionary; title?: string; text?: string; buttonLabel?: string; quotePath?: string }) {
+export function CtaBand({ locale, t, title, text, buttonLabel, callLabel, quotePath = "/contact" }: { locale: Locale; t: Dictionary; title?: string; text?: string; buttonLabel?: string; /** Shows a phone button ("Call +968 …") instead of WhatsApp. */ callLabel?: string; quotePath?: string }) {
   const body = text ?? t.cta.text;
   return (
     <Container className="py-16 md:py-20">
@@ -24,7 +24,11 @@ export function CtaBand({ locale, t, title, text, buttonLabel, quotePath = "/con
             <PageLink locale={locale} path={quotePath} fallbackHref={whatsappLink(t.common.whatsappMessage)} className={buttonClass("leaf")}>
               {buttonLabel ?? t.nav.quote} <Icon name="arrow" className="size-4" flip />
             </PageLink>
-            {isPageEnabled(quotePath) && (
+            {callLabel ? (
+              <a href={`tel:${site.contact.phoneE164}`} className={`${buttonClass("outlineLight")} bg-brand`}>
+                <Icon name="phone" className="size-5" /> {callLabel} <span dir="ltr">{site.contact.phoneDisplay}</span>
+              </a>
+            ) : isPageEnabled(quotePath) && (
             <a href={whatsappLink(t.common.whatsappMessage)} target="_blank" rel="noopener noreferrer" className={`${buttonClass("outlineLight")} bg-brand`}>
               <Icon name="chat" className="size-5" /> {t.common.whatsappUs}
             </a>

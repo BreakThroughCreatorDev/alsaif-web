@@ -42,24 +42,74 @@ export const en = {
   home: {
     slides: [
       {
-        eyebrow: "Turnkey interiors · Sultanate of Oman",
-        title: "Designed. Made. Installed.",
-        text: "Al Saif designs and manufactures joinery products. With our own in-house production facility and skilled technicians, we deliver wood works, aluminium composite paneling and turnkey interiors.",
-        secondary: "Our services",
+        eyebrow: "Joinery",
+        title: "Joinery, Made to Measure.",
+        text: "Custom doors, wardrobes, kitchens, wall panelling and fitted furniture, built by skilled craftsmen in our Ghala workshop for homes, offices and hospitality spaces across Oman.",
+        primary: "View Joinery Projects",
+        secondary: "Request a Quote"
       },
       {
-        eyebrow: "Wooden doors",
-        title: "Leading wooden door manufacturer in Oman.",
-        text: "Fire resistance capability with certificate sticker. Fire-rated, panic-bar, entrance and carved doors from our own production facility.",
-        secondary: "Wooden doors",
+        eyebrow: "Glass & Aluminium",
+        title: "Glass & Aluminium, Engineered to Last.",
+        text: "Partitions, shopfronts, windows, doors, shower enclosures and façade systems, made to fit Oman’s climate and installed by our own team.",
+        primary: "Explore Glass & Aluminium",
+        secondary: "Request a Quote"
       },
       {
-        eyebrow: "Glass partition",
-        title: "Glass partitions, made in our own facility.",
-        text: "For offices, commercial and residential spaces: double glass frames 10/12 mm, glass door frames 10/12 mm, and invisible frames under ceiling and flooring.",
-        secondary: "Glass partition",
-      },
+        eyebrow: "Turnkey Interiors",
+        title: "One Team. Design to Handover.",
+        text: "Complete fit-out solutions from concept and design through manufacturing and installation, with one point of contact, one schedule and every element made in-house in Muscat.",
+        primary: "Start Your Project",
+        secondary: "Talk to Our Team"
+      }
     ],
+    welcomeTitle: "Welcome to Al Saif",
+    welcomeLead: "Al Saif is a design-and-build interiors company based in the Sultanate of Oman.",
+    welcomeText: "We design and manufacture joinery products, from wooden doors and kitchen cabinets to office furniture and custom woodwork. We also deliver aluminium composite paneling for internal and external walls, glass partitions and complete turnkey interior projects.",
+    highlights: [
+      {
+        title: "Spaces That Inspire",
+        text: "Complete interior solutions, thoughtfully designed around your vision"
+      },
+      {
+        title: "Crafted In-House",
+        text: "Precision joinery and quality craftsmanship, made with care"
+      },
+      {
+        title: "Safety Meets Design",
+        text: "Fire-rated door solutions where protection meets refined design"
+      },
+      {
+        title: "Built on Commitment",
+        text: "Dependable project execution, from planning to final handover"
+      }
+    ],
+    processKicker: "How we work",
+    processTitle: "Our process",
+    process: [
+      {
+        title: "Consult",
+        text: "We visit the site, listen to your needs and understand your budget."
+      },
+      {
+        title: "Design",
+        text: "Our interior designer prepares layouts, drawings and material options."
+      },
+      {
+        title: "Manufacture",
+        text: "Joinery, glass and metal work is produced in our own facility."
+      },
+      {
+        title: "Install",
+        text: "Our teams fit everything on site, coordinating every trade."
+      },
+      {
+        title: "Handover and support",
+        text: "We check every detail with you and stay available for maintenance."
+      }
+    ],
+    ctaCall: "Call",
+    ctaEnquiry: "Send an Enquiry",
     aboutKicker: "About Al Saif",
     aboutLead: "Al Saif designs and manufactures joinery products, from a single door to complete turnkey interiors.",
     aboutText:
@@ -94,7 +144,7 @@ export const en = {
     projects: { primary: "Our Projects" },
     facilities: { primary: "Our Facilities" },
     recentProjects: { primary: "Recent Projects" },
-    why: { primary: "Why Choose Us" },
+    why: { primary: "Why Choose Al Saif" },
     contact: { primary: "Contact Us" },
     capabilities: { primary: "What we do" },
   },
@@ -109,6 +159,7 @@ export const en = {
     heroTitle: "About Al Saif",
     heroText: "Craftsmanship, quality and reliability, built into every project.",
     whoTitle: "Who we are",
+    whoImageAlt: "Al Saif workshop entrance and sign, Ghala Industrial Area, Muscat",
     who: [
       "Al Saif is a designer and manufacturer of joinery products and a provider of complete interior solutions in the Sultanate of Oman. From our base in Ghala Industrial Area, Muscat, we serve commercial, office and residential clients.",
       "Joinery is our foundation, and today we offer a full range of interior and building services, including wooden doors, kitchen cabinets, office furniture, glass partitions, aluminium composite paneling, gypsum work, flooring, electrical, data networking and civil works. Our clients deal with one team, from the first sketch to the final handover."
@@ -285,6 +336,7 @@ export const en = {
     products: "Products",
     contact: "Contact",
     rights: "All rights reserved.",
+    credit: "Designed & developed by",
     privacy: "Privacy policy",
   },
   cookie: {

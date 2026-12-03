@@ -28,7 +28,7 @@ export const site = {
       { name: "Rohit M. Shanmughan", role: { en: "Interior Designer & Coordinator", ar: "مصمم داخلي ومنسق مشاريع" } satisfies L, mobileDisplay: "+968 9330 7686", mobileE164: "+96893307686" },
     ],
     /** Google Maps embed, pinned to Ghala Industrial Area, Muscat. */
-    mapEmbedUrl: process.env.NEXT_PUBLIC_MAP_EMBED_URL ?? "https://www.google.com/maps?q=Ghala+Industrial+Area,+Muscat,+Oman&output=embed",
+    mapEmbedUrl: process.env.NEXT_PUBLIC_MAP_EMBED_URL ?? "https://www.google.com/maps?q=23.5728853,58.3670599&z=16&output=embed",
   },
 
   /**
@@ -51,13 +51,6 @@ export type IconName =
   | "phone" | "chat" | "mail" | "pin" | "arrow" | "down" | "menu" | "close" | "globe" | "expand" | "download" | "upload";
 
 /** Key facts, from the company profile (brochure pages 2–3). */
-export const companyFacts: { title: L; text: L; icon: IconName }[] = [
-  { title: { en: "15 Services", ar: "١٥ خدمة" }, text: { en: "Products, fit-out & site works", ar: "منتجات وتشطيبات وأعمال ميدانية" }, icon: "layers" },
-  { title: { en: "In-house", ar: "إنتاج داخلي" }, text: { en: "Production facility", ar: "مصنعنا الخاص" }, icon: "factory" },
-  { title: { en: "Fire-rated", ar: "مقاومة للحريق" }, text: { en: "Wooden doors with certificate", ar: "أبواب خشبية مع شهادة" }, icon: "shield" },
-  { title: { en: "On-time", ar: "في الموعد" }, text: { en: "Delivery on major projects", ar: "تسليم المشاريع الكبرى" }, icon: "clock" },
-];
-
 /** About-page capabilities (brochure page 2). */
 export const capabilities: { label: L; icon: IconName }[] = [
   { label: { en: "Wood works", ar: "الأعمال الخشبية" }, icon: "tools" },
@@ -65,37 +58,37 @@ export const capabilities: { label: L; icon: IconName }[] = [
   { label: { en: "Turnkey interiors", ar: "التشطيبات الداخلية المتكاملة" }, icon: "check" },
 ];
 
-/** "Why choose us" points, all drawn from the brochure's about page. */
+/** "Why choose Al Saif" points, from the client's "Website Content" document (Nov 2026). */
 export const strengths: { title: L; text: L; icon: IconName }[] = [
   {
-    title: { en: "In-house production facility", ar: "مصنع إنتاج خاص" },
-    text: { en: "Our own manufacturing facility for joinery, wooden doors and glass partitions.", ar: "مصنعنا الخاص لإنتاج النجارة والأبواب الخشبية والقواطع الزجاجية." },
+    title: { en: "In-house manufacturing", ar: "التصنيع الداخلي" },
+    text: { en: "Doors, cabinets, furniture, glass partitions and CNC work are produced in our own factory, so we control quality and schedules.", ar: "تُنتج الأبواب والخزائن والأثاث والقواطع الزجاجية وأعمال CNC في مصنعنا الخاص، لنتحكم في الجودة والمواعيد." },
     icon: "factory",
   },
   {
-    title: { en: "Fire resistance capability", ar: "القدرة على مقاومة الحريق" },
-    text: { en: "Fire-rated wooden doors, supplied with a certificate sticker.", ar: "أبواب خشبية مقاومة للحريق تُورَّد مع ملصق الشهادة." },
-    icon: "shield",
+    title: { en: "One partner, start to finish", ar: "شريك واحد من البداية إلى النهاية" },
+    text: { en: "Design, manufacturing, fit-out, electrical, networking and civil works under one roof.", ar: "التصميم والتصنيع والتشطيبات والكهرباء والشبكات والأعمال المدنية تحت سقف واحد." },
+    icon: "layers",
   },
   {
-    title: { en: "Wood & aluminium works", ar: "أعمال الخشب والألمنيوم" },
-    text: { en: "Wood works and aluminium composite paneling.", ar: "أعمال خشبية وتكسية الألمنيوم المركّب." },
-    icon: "tools",
-  },
-  {
-    title: { en: "Skilled technicians", ar: "فنيون مهرة" },
-    text: { en: "Experienced craftsmen and installers for projects of every size.", ar: "حرفيون وفنيو تركيب ذوو خبرة لمشاريع بمختلف الأحجام." },
+    title: { en: "Skilled, experienced team", ar: "فريق ماهر وذو خبرة" },
+    text: { en: "Technicians and craftsmen with deep experience in specialised and large-scale projects.", ar: "فنيون وحرفيون ذوو خبرة عميقة في المشاريع المتخصصة والكبيرة." },
     icon: "users",
   },
   {
-    title: { en: "On-time delivery", ar: "التسليم في الموعد" },
-    text: { en: "Planned production and installation that keeps your project on schedule.", ar: "إنتاج وتركيب مخطط له يحافظ على الجدول الزمني لمشروعك." },
-    icon: "clock",
+    title: { en: "Fire-rated wooden doors", ar: "أبواب خشبية مقاومة للحريق" },
+    text: { en: "Our doors are supplied with a fire resistance certificate sticker.", ar: "تُورَّد أبوابنا مع ملصق شهادة مقاومة الحريق." },
+    icon: "shield",
   },
   {
-    title: { en: "Turnkey interiors", ar: "تشطيبات داخلية متكاملة" },
-    text: { en: "One partner from design and manufacture to installation and handover.", ar: "شريك واحد من التصميم والتصنيع حتى التركيب والتسليم." },
-    icon: "layers",
+    title: { en: "Proven in Oman", ar: "خبرة مثبتة في عُمان" },
+    text: { en: "A track record of completed projects for commercial, office and residential clients.", ar: "سجل حافل من المشاريع المنجزة للعملاء التجاريين وأصحاب المكاتب والمساكن." },
+    icon: "badge",
+  },
+  {
+    title: { en: "Quality commitment", ar: "الالتزام بالجودة" },
+    text: { en: "We aim to meet the highest standards on every project, for lasting customer satisfaction.", ar: "نسعى لتحقيق أعلى المعايير في كل مشروع، من أجل رضا دائم لعملائنا." },
+    icon: "check",
   },
 ];
 
