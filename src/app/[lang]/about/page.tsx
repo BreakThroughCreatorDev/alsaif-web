@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/params";
 import { pageMetadata } from "@/lib/seo";
-import type { IconName } from "@/lib/site";
+import { team, type IconName } from "@/lib/site";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
@@ -104,8 +104,36 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </Container>
       </section>
 
+      {/* Our team */}
+      <section id="team" className="scroll-mt-32 py-20 md:py-24">
+        <Container>
+          <div className="max-w-2xl">
+            <SectionTitle locale={locale} kicker={a.teamKicker} primary={a.teamTitle} />
+            <p className="mt-5 text-[17px] leading-relaxed text-muted">{a.teamText}</p>
+          </div>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {team.map((m) => (
+              <li key={m.name.en} className="rounded-[26px] bg-frame p-2.5">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[20px]">
+                  <Image src={m.photo} alt={`${m.name[locale]}, ${m.role[locale]}`} fill sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" className="object-cover" />
+                </div>
+                <div className="px-3 pt-4 pb-3">
+                  <p className="text-xl font-bold">{m.name[locale]}</p>
+                  <p className="mt-0.5 text-[15px] text-muted">{m.role[locale]}</p>
+                  {m.mobileE164 && (
+                    <a href={`tel:${m.mobileE164}`} dir="ltr" className="mt-3 inline-flex items-center gap-2 font-semibold text-brand hover:underline">
+                      <Icon name="phone" className="size-4" /> {m.mobileDisplay}
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
       {/* Our values */}
-      <section className="py-20 md:py-24">
+      <section className="bg-mist py-20 md:py-24">
         <Container>
           <SectionTitle locale={locale} primary={a.valuesTitle} />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

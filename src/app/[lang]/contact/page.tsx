@@ -97,8 +97,8 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
             <SectionTitle locale={locale} primary={c.contactsTitle} />
             <ul className="mt-5 grid gap-3">
               {k.keyContacts.map((p) => (
-                <li key={p.name} className="rounded-2xl bg-mist p-4">
-                  <p className="font-bold">{p.name}</p>
+                <li key={p.name.en} className="rounded-2xl bg-mist p-4">
+                  <p className="font-bold">{p.name[locale]}</p>
                   <p className="text-sm text-muted">{p.role[locale]}</p>
                   <a href={`tel:${p.mobileE164}`} dir="ltr" className="mt-2 inline-flex items-center gap-2 font-semibold text-brand hover:underline">
                     <Icon name="phone" className="size-4" /> {p.mobileDisplay}

@@ -160,6 +160,9 @@ export const en = {
     heroText: "Craftsmanship, quality and reliability, built into every project.",
     whoTitle: "Who we are",
     whoImageAlt: "Al Saif workshop entrance and sign, Ghala Industrial Area, Muscat",
+    teamKicker: "Our people",
+    teamTitle: "Meet our team",
+    teamText: "The people behind every Al Saif project, from first consultation to final handover.",
     who: [
       "Al Saif is a designer and manufacturer of joinery products and a provider of complete interior solutions in the Sultanate of Oman. From our base in Ghala Industrial Area, Muscat, we serve commercial, office and residential clients.",
       "Joinery is our foundation, and today we offer a full range of interior and building services, including wooden doors, kitchen cabinets, office furniture, glass partitions, aluminium composite paneling, gypsum work, flooring, electrical, data networking and civil works. Our clients deal with one team, from the first sketch to the final handover."

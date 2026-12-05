@@ -23,10 +23,10 @@ export const site = {
     altEmail: "saifsultantrading@gmail.com",
     address: { en: "Al Saif 3999B, Way No. 5251, Ghala Industrial Area, Muscat, Sultanate of Oman", ar: "السيف 3999B، طريق رقم 5251، منطقة غلا الصناعية، مسقط، سلطنة عُمان" } satisfies L,
     poBox: { en: "P.O. Box 1002, Postal Code 131", ar: "ص.ب 1002، الرمز البريدي 131" } satisfies L,
-    keyContacts: [
-      { name: "Kajal Dey", role: { en: "Manager", ar: "المدير" } satisfies L, mobileDisplay: "+968 9938 9032", mobileE164: "+96899389032" },
-      { name: "Rohit M. Shanmughan", role: { en: "Interior Designer & Coordinator", ar: "مصمم داخلي ومنسق مشاريع" } satisfies L, mobileDisplay: "+968 9330 7686", mobileE164: "+96893307686" },
-    ],
+    /** Team members with a direct mobile number (Contact page). */
+    get keyContacts() {
+      return team.flatMap((p) => (p.mobileE164 ? [{ ...p, mobileE164: p.mobileE164, mobileDisplay: p.mobileDisplay! }] : []));
+    },
     /** Google Maps embed, pinned to Ghala Industrial Area, Muscat. */
     mapEmbedUrl: process.env.NEXT_PUBLIC_MAP_EMBED_URL ?? "https://www.google.com/maps?q=23.5728853,58.3670599&z=16&output=embed",
   },
@@ -51,6 +51,16 @@ export type IconName =
   | "phone" | "chat" | "mail" | "pin" | "arrow" | "down" | "menu" | "close" | "globe" | "expand" | "download" | "upload";
 
 /** Key facts, from the company profile (brochure pages 2–3). */
+/** Our team (About page), in the order the client listed them. Photos: public/images/team/. */
+export const team: { name: L; role: L; photo: string; mobileDisplay?: string; mobileE164?: string }[] = [
+  { name: { en: "Saif Sultan Al Batashi", ar: "سيف سلطان البطاشي" }, role: { en: "Sponsor", ar: "الكفيل" }, photo: "/images/team/saif-sultan-al-batashi.jpg" },
+  { name: { en: "Kazal Dey", ar: "Kazal Dey" }, role: { en: "Manager", ar: "المدير" }, photo: "/images/team/kazal-dey.jpg", mobileDisplay: "+968 9938 9032", mobileE164: "+96899389032" },
+  { name: { en: "Rohith.M.S", ar: "Rohith.M.S" }, role: { en: "Marketing Executive & Project Coordinator", ar: "تنفيذي تسويق ومنسق مشاريع" }, photo: "/images/team/rohith-ms.jpg", mobileDisplay: "+968 9330 7686", mobileE164: "+96893307686" },
+  { name: { en: "Shayan Dey", ar: "Shayan Dey" }, role: { en: "Marketing Executive & Accounts", ar: "تنفيذي تسويق والحسابات" }, photo: "/images/team/shayan-dey.jpg", mobileDisplay: "+968 9406 5856", mobileE164: "+96894065856" },
+  { name: { en: "Shubho.M", ar: "Shubho.M" }, role: { en: "Marketing Executive & Purchasing", ar: "تنفيذي تسويق والمشتريات" }, photo: "/images/team/shubho-m.jpg", mobileDisplay: "+968 7723 0902", mobileE164: "+96877230902" },
+  { name: { en: "Amal Dey", ar: "Amal Dey" }, role: { en: "Site Supervisor", ar: "مشرف موقع" }, photo: "/images/team/amal-dey.jpg", mobileDisplay: "+968 9955 8049", mobileE164: "+96899558049" },
+];
+
 /** About-page capabilities (brochure page 2). */
 export const capabilities: { label: L; icon: IconName }[] = [
   { label: { en: "Wood works", ar: "الأعمال الخشبية" }, icon: "tools" },
